@@ -483,6 +483,11 @@ a, button, label { touch-action: manipulation; }
 .visit:hover { text-decoration: underline; }
 .visit:active { transform: translateY(1px); }
 
+/* The stores' official badges: 48px tall, with clear space of a quarter of their height, as the stores ask */
+.project-text .stores { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 1.5rem 0 0; }
+.stores a { display: block; line-height: 0; }
+.stores img { display: block; width: auto; height: 3rem; }
+
 .project-video { aspect-ratio: 16 / 9; }
 .project-video video { width: 100%; height: 100%; object-fit: cover; }
 
