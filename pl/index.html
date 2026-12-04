@@ -27,11 +27,12 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <!-- The script flag, and the theme the visitor picked last time, set before the first paint -->
   <script>document.documentElement.classList.add('js'); try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
-  <!-- The first slide's picture is the largest thing on the first screen, so it starts loading with the stylesheet -->
-  <link rel="preload" as="image" imagesrcset="../assets/img/mulembe-overview-480.webp 480w, ../assets/img/mulembe-overview-640.webp 640w, ../assets/img/mulembe-overview-800.webp 800w, ../assets/img/mulembe-overview-1200.webp 1200w, ../assets/img/mulembe-overview-1600.webp 1600w" imagesizes="(max-width: 899px) 82vw, 41vw" fetchpriority="high">
+  <!-- The film's poster is the largest thing on the first screen, so it starts loading with the stylesheet -->
+  <link rel="preload" as="image" href="../assets/img/hero-1600.webp" media="(min-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/img/hero-vertical-720.webp" media="(max-width: 899px)" fetchpriority="high">
   <link rel="preload" href="../assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on each deploy, so no browser pairs a new page with an old cached stylesheet or script -->
-  <link rel="stylesheet" href="../style.css?v=20">
+  <link rel="stylesheet" href="../style.css?v=21">
   <!-- Who this is and what he made, for search engines and AI assistants: the person, the four products and the film -->
   <script type="application/ld+json">
   {
@@ -66,7 +67,7 @@
         "about": {
           "@id": "https://arturperec.github.io/#person"
         },
-        "dateModified": "2026-12-04T01:45:00+01:00",
+        "dateModified": "2026-12-04T04:46:24+01:00",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://arturperec.github.io/assets/og-pl.jpg?v=5",
@@ -165,16 +166,16 @@
       },
       {
         "@type": "VideoObject",
-        "@id": "https://arturperec.github.io/pl/#film",
-        "name": "Artur Pereć: w skrócie",
-        "description": "Cztery produkty w dwadzieścia dwie sekundy, zrobione z agentami AI z kodu tej strony, razem z muzyką.",
-        "inLanguage": "pl",
+        "@id": "https://arturperec.github.io/#hero-film",
+        "name": "I asked AI what my job is",
+        "description": "Artur Pereć pyta AI, na czym polega jego praca, a odpowiedź zmienia się w 35-sekundowy przegląd 18 projektów.",
+        "inLanguage": "en",
         "thumbnailUrl": [
-          "https://arturperec.github.io/assets/img/reel-pl-1600.webp"
+          "https://arturperec.github.io/assets/img/hero-1600.webp"
         ],
-        "contentUrl": "https://arturperec.github.io/assets/reel-pl.mp4",
-        "uploadDate": "2026-10-25",
-        "duration": "PT22S",
+        "contentUrl": "https://arturperec.github.io/assets/hero.mp4",
+        "uploadDate": "2026-12-04",
+        "duration": "PT35S",
         "author": {
           "@id": "https://arturperec.github.io/#person"
         }
@@ -216,118 +217,34 @@
   </nav>
 
   <header class="hero">
-    <div class="hero-sheet">
-      <nav class="hero-nav" aria-label="Główna">
-        <a href="#work">Projekty</a>
-        <a class="wordmark" href="#about" translate="no">Artur Pereć</a>
-        <span class="hero-nav-end">
-          <a href="#contact">Kontakt</a>
-          <a class="lang-switch" href="../" hreflang="en" title="English"><svg class="flag" aria-hidden="true"><use href="#flag"/></svg><span class="sr-only">Polski, przełącz na angielski</span></a>
-          <button class="theme-switch" type="button" aria-label="Ciemny motyw" aria-pressed="false" hidden><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-        </span>
-      </nav>
-      <div class="hero-copy">
-        <h1>Aplikacje&nbsp;i&nbsp;strony od&nbsp;A&nbsp;do&nbsp;Z</h1>
-        <p>Jestem Artur Pereć. Tworzę aplikacje na Maca, Windowsa, iPhone’a i&nbsp;Androida, a do każdej z nich także stronę&nbsp;internetową.</p>
-        <a class="button" href="#film">Zobacz projekty</a>
+    <nav class="hero-nav" aria-label="Główna">
+      <a href="#work">Projekty</a>
+      <a class="wordmark" href="#about" translate="no">Artur Pereć</a>
+      <span class="hero-nav-end">
+        <a href="#contact">Kontakt</a>
+        <a class="lang-switch" href="../" hreflang="en" title="English"><svg class="flag" aria-hidden="true"><use href="#flag"/></svg><span class="sr-only">Polski, przełącz na angielski</span></a>
+        <button class="theme-switch" type="button" aria-label="Ciemny motyw" aria-pressed="false" hidden><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </span>
+    </nav>
+    <figure class="hero-film">
+      <!-- Phones get the vertical cut; the script keeps the poster in step, starts it once the page has loaded and plays it only while it is on screen -->
+      <video data-poster="../assets/img/hero-1600.webp" data-poster-phone="../assets/img/hero-vertical-720.webp" width="1920" height="1080" muted loop playsinline preload="none" controls aria-label="35-sekundowy film po angielsku: zapytałem AI, na czym polega moja praca. Odpowiedź, a po niej Mulembe, 49, Dozelight, Bieg Niepodległości i inne projekty w szybkich cięciach">
+        <source src="../assets/hero-vertical.mp4" type="video/mp4" media="(max-width: 899px)">
+        <source src="../assets/hero.mp4" type="video/mp4">
+      </video>
+      <div class="video-controls" hidden>
+        <button class="hero-sound" type="button" aria-pressed="false">Dźwięk wył.</button>
+        <button class="hero-toggle" type="button" aria-pressed="false">Pauza</button>
       </div>
-    </div>
-
-    <figure class="hero-stage" aria-label="Moje produkty, jeden po drugim">
-      <div class="slide is-active" data-target="mulembe" data-name="Mulembe" data-kind="aplikacja na macOS" style="--field: #1c1f22; --slide-ink: #ebe4d6">
-        <div class="slide-copy">
-          <p class="slide-line">Wszyscy twoi agenci AI, obok siebie.</p>
-          <p class="slide-sub">Widzisz, kto pracuje, kto czeka na ciebie i co się zmieniło. Wszystko w jednym oknie.</p>
-        </div>
-        <div class="shots">
-          <img src="../assets/img/mulembe-overview-1200.webp" srcset="../assets/img/mulembe-overview-480.webp 480w, ../assets/img/mulembe-overview-640.webp 640w, ../assets/img/mulembe-overview-800.webp 800w, ../assets/img/mulembe-overview-1200.webp 1200w, ../assets/img/mulembe-overview-1600.webp 1600w" sizes="(max-width: 899px) 82vw, 41vw" alt="Mulembe z czternastoma agentami naraz: zielone panele pracują, pomarańczowy czeka na odpowiedź" width="1600" height="1000" fetchpriority="high">
-        </div>
-      </div>
-      <div class="slide" aria-hidden="true" data-target="forty-nine" data-name="49 - Focus Booster" data-kind="gra na iPhone’a i Androida" style="--field: #c8a062; --slide-ink: #15120d">
-        <div class="slide-copy">
-          <p class="slide-line">Znajdź od 1 do 49.</p>
-          <p class="slide-sub">Po kolei, najszybciej, jak potrafisz. Minutowa gra na skupienie.</p>
-        </div>
-        <div class="shots">
-          <img data-src="../assets/img/49-menu-600.webp" data-srcset="../assets/img/49-menu-300.webp 300w, ../assets/img/49-menu-600.webp 600w" sizes="(max-width: 899px) 39vw, 19vw" class="phone" alt="Menu główne 49: Wyzwanie Dnia, style gry, rozmiary planszy i trzy tryby z twoimi najlepszymi wynikami" width="600" height="1304">
-          <img data-src="../assets/img/49-game-600.webp" data-srcset="../assets/img/49-game-300.webp 300w, ../assets/img/49-game-600.webp 600w" sizes="(max-width: 899px) 39vw, 19vw" class="phone" alt="49 w trakcie gry: znajdź 21 na pomieszanej planszy siedem na siedem, z combo 20" width="600" height="1304">
-        </div>
-      </div>
-      <div class="slide" aria-hidden="true" data-target="dozelight" data-name="Dozelight" data-kind="aplikacja na macOS i Windows" style="--field: #1b1210; --slide-ink: #f3e3cf">
-        <div class="slide-copy">
-          <p class="slide-line">Cieplej niż Night Shift.</p>
-          <p class="slide-sub">Aż do blasku świecy i czystej czerwieni, zgodnie z twoją porą snu.</p>
-        </div>
-        <div class="shots shots-stack">
-          <img data-src="../assets/img/dozelight-candlelight-1200.webp" data-srcset="../assets/img/dozelight-candlelight-480.webp 480w, ../assets/img/dozelight-candlelight-640.webp 640w, ../assets/img/dozelight-candlelight-800.webp 800w, ../assets/img/dozelight-candlelight-1200.webp 1200w, ../assets/img/dozelight-candlelight-1600.webp 1600w" sizes="(max-width: 899px) 79vw, 33vw" alt="Strona do wieczornego czytania przy 2000K z otwartym menu Dozelight" width="1600" height="900">
-          <img data-src="../assets/img/dozelight-red-1200.webp" data-srcset="../assets/img/dozelight-red-480.webp 480w, ../assets/img/dozelight-red-640.webp 640w, ../assets/img/dozelight-red-800.webp 800w, ../assets/img/dozelight-red-1200.webp 1200w, ../assets/img/dozelight-red-1600.webp 1600w" sizes="(max-width: 899px) 79vw, 33vw" alt="Ta sama strona w trybie Tylko czerwień, bez światła niebieskiego i zielonego" width="1600" height="900">
-        </div>
-      </div>
-      <div class="slide" aria-hidden="true" data-target="bieg" data-name="Bieg Niepodległości" data-kind="strona internetowa" style="--field: #2a0e14; --slide-ink: #f4e6d8">
-        <div class="slide-copy">
-          <p class="slide-line">Let your freedom run.</p>
-          <p class="slide-sub">10&nbsp;km ulicami Poznania w Święto Niepodległości.</p>
-        </div>
-        <div class="shots shots-stack">
-          <img data-src="../assets/img/bieg-home-1200.webp" data-srcset="../assets/img/bieg-home-480.webp 480w, ../assets/img/bieg-home-640.webp 640w, ../assets/img/bieg-home-800.webp 800w, ../assets/img/bieg-home-1200.webp 1200w, ../assets/img/bieg-home-1600.webp 1600w" sizes="(max-width: 899px) 79vw, 33vw" alt="Strona główna Biegu Niepodległości: nazwa biegu, data, godzina startu i odliczanie nad linią startu" width="1600" height="908">
-          <img data-src="../assets/img/bieg-trophy-room-1200.webp" data-srcset="../assets/img/bieg-trophy-room-480.webp 480w, ../assets/img/bieg-trophy-room-640.webp 640w, ../assets/img/bieg-trophy-room-800.webp 800w, ../assets/img/bieg-trophy-room-1200.webp 1200w, ../assets/img/bieg-trophy-room-1600.webp 1600w" sizes="(max-width: 899px) 79vw, 33vw" alt="Sala trofeów: medal z 2024 roku, złote berło królewskie, a pod nim medale z każdego roku" width="1600" height="1000">
-        </div>
-      </div>
-      <button class="hero-side hero-side-prev" type="button" data-step="-1" aria-label="Poprzedni projekt">
-        <svg viewBox="0 0 16 40" aria-hidden="true"><path d="M14 2 2 20l12 18"/></svg>
-      </button>
-      <button class="hero-side hero-side-next" type="button" data-step="1" aria-label="Następny projekt">
-        <svg viewBox="0 0 16 40" aria-hidden="true"><path d="M2 2l12 18L2 38"/></svg>
-      </button>
-      <figcaption class="hero-bar">
-        <a class="hero-bar-name" href="#mulembe">Mulembe</a>
-        <span class="hero-dots">
-          <button type="button" aria-label="Pokaż Mulembe" aria-current="true"></button>
-          <button type="button" aria-label="Pokaż 49 - Focus Booster"></button>
-          <button type="button" aria-label="Pokaż Dozelight"></button>
-          <button type="button" aria-label="Pokaż Bieg Niepodległości"></button>
-        </span>
-        <span class="hero-bar-end">
-          <span class="hero-bar-kind">aplikacja na macOS</span>
-          <button class="hero-pause" type="button" aria-pressed="false">Pauza</button>
-        </span>
-      </figcaption>
     </figure>
+    <div class="hero-copy">
+      <h1>Aplikacje&nbsp;i&nbsp;strony od&nbsp;A&nbsp;do&nbsp;Z</h1>
+      <p>Jestem Artur Pereć. Tworzę aplikacje na Maca, Windowsa, iPhone’a i&nbsp;Androida, a do każdej z nich także stronę&nbsp;internetową.</p>
+      <a class="button" href="#work">Zobacz projekty</a>
+    </div>
   </header>
 
   <main>
-    <section class="reel" id="reel" aria-labelledby="reel-title">
-      <div class="reel-head">
-        <h2 id="reel-title" data-rise>W skrócie</h2>
-        <p data-rise>Cztery produkty w dwadzieścia dwie sekundy, zrobione z agentami AI z kodu tej strony, razem z muzyką.</p>
-      </div>
-      <div class="reel-player" id="film">
-        <div class="reel-media" data-rise>
-          <!-- Phones get the vertical cut; the script keeps the poster in step and plays it only while it is on screen -->
-          <video data-poster="../assets/img/reel-pl-1600.webp" data-poster-phone="../assets/img/reel-pl-vertical-720.webp" width="1920" height="1080" muted loop playsinline preload="none" controls aria-label="22-sekundowy film o mojej pracy: Mulembe, 49 - Focus Booster, Dozelight i strona Biegu Niepodległości, zakończony kodem QR do formularza kontaktowego">
-            <source src="../assets/reel-pl-vertical.mp4?v=3" type="video/mp4" media="(max-width: 899px)">
-            <source src="../assets/reel-pl.mp4?v=3" type="video/mp4">
-          </video>
-          <button class="reel-speaker" type="button" aria-label="Dźwięk" aria-pressed="false" hidden>
-            <svg class="speaker-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            <svg class="speaker-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          </button>
-        </div>
-        <!-- The media bar: play and pause, the seek bar, the time and the sound -->
-        <div class="reel-bar" data-rise hidden>
-          <button class="reel-pause" type="button" aria-pressed="false">Pauza</button>
-          <div class="reel-seek">
-            <div class="reel-track"><div class="reel-fill"></div></div>
-            <input class="reel-range" type="range" min="0" max="22" step="any" value="0" aria-label="Miejsce w filmie" aria-valuetext="0:00 z 0:22">
-          </div>
-          <span class="reel-time"><span class="reel-now">0:00</span> / <span class="reel-total">0:22</span></span>
-          <button class="reel-sound" type="button" aria-pressed="false">Dźwięk wył.</button>
-        </div>
-        <!-- Says there is more below, as under the 49 site's film -->
-        <a class="reel-next" href="#work"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Projekty tuż poniżej</span></a>
-      </div>
-    </section>
-
     <section class="work" id="work" aria-labelledby="work-title">
       <h2 class="work-title" id="work-title" data-rise>Wybrane projekty</h2>
 
@@ -509,11 +426,7 @@
     <p>© 2026</p>
   </footer>
 
-  <button class="back-top" type="button" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20V7.8l-4.6 4.6L5 11l7-7 7 7-1.4 1.4L13 7.8V20z"/></svg>
-    Wróć na górę
-  </button>
 
-  <script src="../script.js?v=20" defer></script>
+  <script src="../script.js?v=21" defer></script>
 </body>
 </html>
