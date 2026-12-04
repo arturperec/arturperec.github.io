@@ -28,8 +28,8 @@
   <!-- The script flag, and the theme the visitor picked last time, set before the first paint -->
   <script>document.documentElement.classList.add('js'); try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
   <!-- The film's poster is the largest thing on the first screen, so it starts loading with the stylesheet -->
-  <link rel="preload" as="image" href="../assets/img/hero-1600.webp" media="(min-width: 900px)" fetchpriority="high">
-  <link rel="preload" as="image" href="../assets/img/hero-vertical-720.webp" media="(max-width: 899px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/img/hero-pl-1600.webp" media="(min-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/img/hero-pl-vertical-720.webp" media="(max-width: 899px)" fetchpriority="high">
   <link rel="preload" href="../assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on each deploy, so no browser pairs a new page with an old cached stylesheet or script -->
   <link rel="stylesheet" href="../style.css?v=21">
@@ -166,14 +166,14 @@
       },
       {
         "@type": "VideoObject",
-        "@id": "https://arturperec.github.io/#hero-film",
-        "name": "I asked AI what my job is",
-        "description": "Artur Pereć pyta AI, na czym polega jego praca, a odpowiedź zmienia się w 35-sekundowy przegląd 18 projektów.",
-        "inLanguage": "en",
+        "@id": "https://arturperec.github.io/pl/#hero-film",
+        "name": "Zapytałem AI, kim jestem z zawodu",
+        "description": "Artur Pereć pyta AI, kim jest z zawodu, a odpowiedź zmienia się w 35-sekundowy przegląd 18 projektów.",
+        "inLanguage": "pl",
         "thumbnailUrl": [
-          "https://arturperec.github.io/assets/img/hero-1600.webp"
+          "https://arturperec.github.io/assets/img/hero-pl-1600.webp"
         ],
-        "contentUrl": "https://arturperec.github.io/assets/hero.mp4",
+        "contentUrl": "https://arturperec.github.io/assets/hero-pl.mp4",
         "uploadDate": "2026-12-04",
         "duration": "PT35S",
         "author": {
@@ -228,9 +228,9 @@
     </nav>
     <figure class="hero-film">
       <!-- Phones get the vertical cut; the script keeps the poster in step, starts it once the page has loaded and plays it only while it is on screen -->
-      <video data-poster="../assets/img/hero-1600.webp" data-poster-phone="../assets/img/hero-vertical-720.webp" width="1920" height="1080" muted loop playsinline preload="none" controls aria-label="35-sekundowy film po angielsku: zapytałem AI, na czym polega moja praca. Odpowiedź, a po niej Mulembe, 49, Dozelight, Bieg Niepodległości i inne projekty w szybkich cięciach">
-        <source src="../assets/hero-vertical.mp4" type="video/mp4" media="(max-width: 899px)">
-        <source src="../assets/hero.mp4" type="video/mp4">
+      <video data-poster="../assets/img/hero-pl-1600.webp" data-poster-phone="../assets/img/hero-pl-vertical-720.webp" width="1920" height="1080" muted loop playsinline preload="none" controls aria-label="35-sekundowy film: zapytałem AI, kim jestem z zawodu. Odpowiedź, a po niej Mulembe, 49, Dozelight, Bieg Niepodległości i inne projekty w szybkich cięciach">
+        <source src="../assets/hero-pl-vertical.mp4" type="video/mp4" media="(max-width: 899px)">
+        <source src="../assets/hero-pl.mp4" type="video/mp4">
       </video>
       <div class="video-controls" hidden>
         <button class="hero-sound" type="button" aria-pressed="false">Dźwięk wył.</button>
