@@ -32,6 +32,17 @@
 :root:has(input[value="1200"]:checked) { --tint: rgb(255 86 0); --kelvin: "1200K"; }
 :root:has(input[value="red"]:checked) { --tint: rgb(255 0 0); --kelvin: "Red"; }
 
+/* The light of the mode picked in the demo, for the background around it: --mode-via is the half-way colour between the
+   last project's bronze and the mode, so the way from one to the other never turns grey */
+:root { --mode-to: #285d86; --via-to: #5c4a5e; --mode-accent: #ffe39a; }
+:root:has(input[value="2700"]:checked) { --mode-to: #7b5119; --via-to: #694a17; --mode-accent: #ffdc9e; }
+:root:has(input[value="2000"]:checked) { --mode-to: #87460a; --via-to: #70440f; --mode-accent: #ffcf8f; }
+:root:has(input[value="1600"]:checked) { --mode-to: #862f08; --via-to: #703a0f; --mode-accent: #ffc199; }
+:root:has(input[value="1200"]:checked) { --mode-to: #6c1a08; --via-to: #63300f; --mode-accent: #ffb59c; }
+:root:has(input[value="red"]:checked) { --mode-to: #500007; --via-to: #55240e; --mode-accent: #ff9c9c; }
+@property --mode { syntax: "<color>"; inherits: true; initial-value: #285d86; }
+@property --via { syntax: "<color>"; inherits: true; initial-value: #5c4a5e; }
+
 /* Dark: the same slate, at night. Everyone starts in light; the theme button switches (the pick sits on <html data-theme>) */
 :root[data-theme="dark"] {
   --bg: #0e1518; --surface: #162024; --ink: #e4ebee; --muted: #98a8af;
@@ -155,10 +166,10 @@ a, button, label { touch-action: manipulation; }
 .site-bar a:hover { color: var(--accent); }
 .site-bar a[aria-current] { color: var(--accent); }
 
-.site-bar-name { justify-self: start; letter-spacing: -0.02em; }
+.site-bar-name { justify-self: start; white-space: nowrap; letter-spacing: -0.02em; }
 
 .site-bar ul { margin: 0; padding: 0; list-style: none; }
-.site-bar-links { display: flex; gap: 2rem; }
+.site-bar-links { display: flex; gap: clamp(1.25rem, 5vw - 2.75rem, 2rem); }
 .site-bar-links a { display: block; padding: .625rem 0; }
 
 .site-bar-end { justify-self: end; display: flex; align-items: center; gap: 1.5rem; }
@@ -180,7 +191,7 @@ a, button, label { touch-action: manipulation; }
 
 .site-bar-links a { white-space: nowrap; }
 
-/* Below 1280px the six links no longer fit on one line, so they move into the Projects menu, as on phones */
+/* Below 1280px the links no longer fit on one line, so they move into the menu, as on phones */
 @media (max-width: 1279px) {
   .site-bar-links { display: none; }
   .site-bar-menu { display: block; }
@@ -216,8 +227,7 @@ a, button, label { touch-action: manipulation; }
 
 .hero-nav a { text-decoration: none; padding: .625rem 0; transition: color .2s; }
 .hero-nav a:hover { color: var(--accent); }
-.hero-nav a:first-child { justify-self: start; }
-.hero-nav a:last-child { justify-self: end; }
+.hero-nav-start { justify-self: start; display: flex; gap: 1.5rem; white-space: nowrap; }
 .hero-nav-end { justify-self: end; display: flex; align-items: center; gap: 1.5rem; }
 
 /* The flag of the page's language; a click opens the other one */
@@ -354,17 +364,6 @@ a, button, label { touch-action: manipulation; }
   --gold-orange: color-mix(in oklab, var(--forty-nine), var(--dozelight));
   --orange-red: color-mix(in oklab, var(--dozelight), var(--bieg));
   --red-bronze: color-mix(in oklab, var(--bieg), var(--master-asia));
-
-  /* the way out of the last one into the page: a light gold by day, straight into the dark at night */
-  --out-1: #8a692a;
-  --out-2: #cfae72;
-  --out-3: #efe2c6;
-}
-
-:root[data-theme="dark"] {
-  --out-1: color-mix(in oklab, var(--master-asia) 78%, var(--bg));
-  --out-2: color-mix(in oklab, var(--master-asia) 40%, var(--bg));
-  --out-3: color-mix(in oklab, var(--master-asia) 12%, var(--bg));
 }
 
 #work {
@@ -394,16 +393,8 @@ a, button, label { touch-action: manipulation; }
 #work #bieg { --c: var(--bieg); --in: var(--orange-red); --out: var(--red-bronze); --accent: #ffb3b8; }
 #work #master-asia { --c: var(--master-asia); --in: var(--red-bronze); --out: var(--master-asia); --accent: #ecd092; }
 
-/* The title's blue meets the first project's half-way mix; the last colour eases out into the page */
+/* The title's blue meets the first project's half-way mix */
 #work .work-title { --c: var(--blue); --accent: #7fd3da; margin: 0 calc(-1 * var(--m)); padding: clamp(4rem, 8vw, 7rem) var(--m) clamp(2rem, 4vw, 4rem); background-image: linear-gradient(in oklab, var(--blue) 10%, color-mix(in oklab, var(--blue) 91%, var(--blue-violet)) 32%, color-mix(in oklab, var(--blue) 69%, var(--blue-violet)) 55%, color-mix(in oklab, var(--blue) 37%, var(--blue-violet)) 78%, var(--blue-violet)); }
-#work::after {
-  content: "";
-  display: block;
-  height: clamp(16rem, 34vw, 30rem);
-  margin: 0 calc(-1 * var(--m));
-  background-color: var(--bg);
-  background-image: linear-gradient(in oklab, var(--master-asia), var(--out-1) 26%, var(--out-2) 54%, var(--out-3) 80%, var(--bg));
-}
 
 /* The pictures stand straight on the colour, without a dark field behind them */
 #work .project-media:not(.project-video) { aspect-ratio: auto; background: none; overflow: visible; }
@@ -498,8 +489,28 @@ a, button, label { touch-action: manipulation; }
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(1rem, 2vw, 2rem);
-  margin-top: clamp(6rem, 10vw, 10rem);
-  padding: 0 var(--m);
+  --way: clamp(13rem, 26vw, 24rem);
+  --c: var(--mode-to); --accent: var(--mode-accent); --accent-ink: #1c140c;
+  --ink: #fff; --muted: rgb(255 255 255 / .78); --line: rgb(255 255 255 / .34);
+  --mode: var(--mode-to); --via: var(--via-to);
+  padding: var(--way) var(--m) clamp(3rem, 6vw, 6rem);
+  background-color: var(--mode);
+  /* from the last project's bronze into the mode's light, which deepens a little towards the end */
+  background-image: linear-gradient(in oklab,
+    var(--master-asia), color-mix(in oklab, var(--master-asia) 70%, var(--via)) calc(var(--way) * .2), var(--via) calc(var(--way) * .45), color-mix(in oklab, var(--via) 30%, var(--mode)) calc(var(--way) * .75), var(--mode) var(--way),
+    color-mix(in oklab, var(--mode) 84%, #000));
+  color: var(--ink);
+}
+
+.demo, .films { transition: --mode .8s ease, --via .8s ease; }
+
+/* The mode's light fades into the page above Video production */
+.films {
+  --fade: clamp(13rem, 26vw, 24rem);
+  --mode: var(--mode-to); --from: color-mix(in oklab, var(--mode) 84%, #000);
+  margin-top: 0;
+  padding-top: calc(var(--fade) + clamp(1rem, 3vw, 3rem));
+  background: linear-gradient(in oklab, var(--from), color-mix(in oklab, var(--from) 91%, var(--bg)) 20%, color-mix(in oklab, var(--from) 66%, var(--bg)) 40%, color-mix(in oklab, var(--from) 34%, var(--bg)) 60%, color-mix(in oklab, var(--from) 9%, var(--bg)) 80%, var(--bg)) 0 0 / 100% var(--fade) no-repeat;
 }
 
 .demo-controls { grid-column: 1 / 6; align-self: center; }
@@ -555,10 +566,8 @@ a, button, label { touch-action: manipulation; }
 .demo-stage {
   position: relative;
   grid-column: 7 / 13;
-  height: 88svh;
+  height: 80svh;
   min-height: 35rem;
-  overflow: hidden;
-  background: var(--surface);
   container-type: inline-size;
 }
 
@@ -566,9 +575,10 @@ a, button, label { touch-action: manipulation; }
    growing with the stage on bigger monitors, capped by the screen height so the article still fits */
 .mac {
   position: absolute;
-  top: 5.143em;
+  top: 0;
   bottom: 0;
-  left: 4.571em;
+  right: 0;
+  box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / .32);
   display: flex;
   flex-direction: column;
   width: 40em;
@@ -639,17 +649,26 @@ a, button, label { touch-action: manipulation; }
 
 /* ---------- Letter ---------- */
 
+/* About eases out of the page into teal, turns slowly to the hero's blue beside the words, and eases back into the page */
 .letter {
+  --fade: clamp(13rem, 26vw, 24rem);
+  --teal: #125a63; --c: #13495f;
+  --accent: #7fd3da; --accent-ink: #062024;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(1rem, 2vw, 2rem);
-  margin: clamp(6rem, 10vw, 10rem) var(--m) 0;
-  scroll-margin-top: var(--m);
-  padding: clamp(3rem, 7vw, 7rem) clamp(1.5rem, 5vw, 5rem);
-  background: #1f3038;
-  color: #e6eef1;
+  margin: 0;
+  scroll-margin-top: calc(-1 * var(--fade));
+  --room: clamp(2rem, 4vw, 4rem); /* inside the two halves, so that the bar takes their colour from the first line on */
+  padding: var(--fade) calc(var(--m) + clamp(0px, 5vw, 5rem));
+  background-color: var(--c);
+  background-image: linear-gradient(in oklab,
+    var(--bg), color-mix(in oklab, var(--bg) 91%, var(--teal)) calc(var(--fade) * .2), color-mix(in oklab, var(--bg) 66%, var(--teal)) calc(var(--fade) * .4), color-mix(in oklab, var(--bg) 34%, var(--teal)) calc(var(--fade) * .6), color-mix(in oklab, var(--bg) 9%, var(--teal)) calc(var(--fade) * .8), var(--teal) var(--fade),
+    var(--blue) calc(100% - var(--fade)), color-mix(in oklab, var(--bg) 9%, var(--blue)) calc(100% - var(--fade) * .8), color-mix(in oklab, var(--bg) 34%, var(--blue)) calc(100% - var(--fade) * .6), color-mix(in oklab, var(--bg) 66%, var(--blue)) calc(100% - var(--fade) * .4), color-mix(in oklab, var(--bg) 91%, var(--blue)) calc(100% - var(--fade) * .2), var(--bg));
+  color: #eaf2f4;
 }
 
+.letter-head, .letter-body { padding-block: var(--room); }
 .letter-head { grid-column: 1 / 6; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
 
 .letter h2 { font-size: var(--step-head); }
@@ -665,9 +684,9 @@ a, button, label { touch-action: manipulation; }
 
 .sign { display: flex; flex-direction: column; gap: 2px; margin: 0; }
 .sign span:first-child { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.02em; }
-.sign span:last-child { color: #a9bac1; font-size: var(--step-small); }
+.sign span:last-child { color: #bcd0d6; font-size: var(--step-small); }
 .sign a { transition: color .2s; }
-.sign a:hover { color: #a9bac1; } /* the name leads to LinkedIn */
+.sign a:hover { color: #bcd0d6; } /* the name leads to LinkedIn */
 
 /* ---------- Contact ---------- */
 
@@ -676,7 +695,7 @@ a, button, label { touch-action: manipulation; }
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(1rem, 2vw, 2rem);
   align-items: start;
-  margin: clamp(7.5rem, 14vw, 12.5rem) 0 0;
+  margin: clamp(2rem, 4vw, 4rem) 0 0;
   padding: 0 calc(var(--m) + clamp(1.5rem, 5vw, 5rem));
 }
 
@@ -809,6 +828,7 @@ a, button, label { touch-action: manipulation; }
   .hero-nav { grid-template-columns: auto 1fr auto; gap: .75rem; }
   .hero-nav .wordmark { justify-self: center; }
   .hero-nav-end { gap: .5rem; }
+  .hero-nav-start { gap: 1rem; }
   .hero-nav-end > a:first-child { margin-right: .25rem; }
   .theme-switch { width: 1.75rem; }
 
@@ -831,7 +851,7 @@ a, button, label { touch-action: manipulation; }
   .temps input:checked + span::after { display: none; }
   .temps input:checked + span { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
   .demo-stage { height: 70svh; min-height: 30rem; margin-top: 2rem; }
-  .mac { top: 1rem; right: 1rem; left: 1rem; width: auto; }
+  .mac { left: 0; width: auto; }
   .mac { font-size: .875rem; }
   .mac-window { margin: .75rem .75rem 0; }
   .mac-doc { padding: .5rem 1.25rem 2rem; }
@@ -839,7 +859,8 @@ a, button, label { touch-action: manipulation; }
   .mac-sunset { height: 6.875rem; }
 
   .letter-head, .letter-body, .contact h2, .contact-body { grid-column: 1 / -1; }
-  .letter-head { gap: 1.5rem; margin-bottom: 2.5rem; }
+  .letter-head { gap: 1.5rem; padding-bottom: 2.5rem; }
+  .letter-body { padding-top: 0; }
   .letter-head .sign { order: 2; }
   .contact { padding: 0 var(--m); }
   .contact-body { padding-top: 2rem; }
@@ -851,6 +872,10 @@ a, button, label { touch-action: manipulation; }
 
 /* Phones keep the theme button in the hero only, so the bar keeps the name on one line and Contact on screen */
 /* 360px phones: tighter spacing keeps the name on one line with the language, theme and Contact beside it */
+@media (max-width: 599px) {
+  .hero-nav-start a + a { display: none; } /* no room beside the name, which leads to About too; the menu has it */
+}
+
 @media (max-width: 379px) {
   .site-bar { gap: .5rem; }
   .site-bar-menu summary { padding: 0; }
@@ -868,7 +893,7 @@ a, button, label { touch-action: manipulation; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .shot-icon, .mac::after, .page-tint { transition: none; }
+  .demo, .films, .shot-icon, .mac::after, .page-tint { transition: none; }
   .viewer[open] { animation: none; }
   .js [data-rise] { opacity: 1; transform: none; transition: none; }
   .js .site-bar, .site-bar-menu summary svg { transition: none; }

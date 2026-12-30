@@ -34,16 +34,15 @@ new IntersectionObserver(() => {
 }, { rootMargin: `-${siteBar.offsetHeight}px 0px 0px 0px`, threshold: [0, .05, .1] }).observe(hero)
 
 const watchProject = new IntersectionObserver(entries => entries.forEach(entry => {
-  siteBar.querySelectorAll(`a[href="#${entry.target.id}"]`).forEach(link =>
+  siteBar.querySelectorAll(`ul a[href="#${entry.target.id}"]`).forEach(link =>
     entry.isIntersecting ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'))
 }), { rootMargin: '-45% 0px -54% 0px' })
-document.querySelectorAll('.project').forEach(project => watchProject.observe(project))
+document.querySelectorAll('.project, #about').forEach(part => watchProject.observe(part))
 
-// Over the work the bar takes the colour of the part right under it, and gives it back to the page after the last one
-const toned = document.querySelectorAll('#work .work-title, #work .project')
+// Over a coloured section the bar takes the colour of the part right under it, and gives it back to the page after it
+const toned = document.querySelectorAll('#work .work-title, #work .project, .demo, .letter-head, .letter-body')
 const under = new Set()
-const watchTone = new IntersectionObserver(entries => {
-  entries.forEach(entry => under[entry.isIntersecting ? 'add' : 'delete'](entry.target))
+function drawTone() {
   const part = [...under].pop()
   siteBar.classList.toggle('is-toned', Boolean(part))
   if (part) {
@@ -52,7 +51,12 @@ const watchTone = new IntersectionObserver(entries => {
     siteBar.style.setProperty('--tone-accent', style.getPropertyValue('--accent'))
   }
   drawTheme()
+}
+const watchTone = new IntersectionObserver(entries => {
+  entries.forEach(entry => under[entry.isIntersecting ? 'add' : 'delete'](entry.target))
+  drawTone()
 }, { rootMargin: '-8% 0px -91% 0px' })
+document.querySelector('.temps').addEventListener('change', drawTone) // the demo's section changes colour with its mode
 toned.forEach(part => watchTone.observe(part))
 
 // The phone menu closes once a project is picked, or with Escape

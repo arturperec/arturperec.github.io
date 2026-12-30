@@ -32,7 +32,7 @@
   <link rel="preload" as="image" href="../assets/img/showreel-pl-vertical-720.webp?v=3" media="(max-width: 899px)" fetchpriority="high">
   <link rel="preload" href="../assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on each deploy, so no browser pairs a new page with an old cached stylesheet or script -->
-  <link rel="stylesheet" href="../style.css?v=27">
+  <link rel="stylesheet" href="../style.css?v=28">
   <!-- Who this is and what he made, for search engines and AI assistants: the person, his work and the two films -->
   <script type="application/ld+json">
   {
@@ -220,7 +220,7 @@
   <div class="page-tint" aria-hidden="true"></div>
 
   <!-- The site bar slides in once the hero is behind; the name leads to About, as in the hero; phones get the projects in a menu -->
-  <nav class="site-bar" aria-label="Projekty">
+  <nav class="site-bar" aria-label="Sekcje strony">
     <a class="site-bar-name" href="#about" translate="no">Artur Pereć</a>
     <ul class="site-bar-links">
       <li><a href="#mulembe">Mulembe</a></li>
@@ -229,9 +229,10 @@
       <li><a href="#bieg">Bieg Niepodległości</a></li>
       <li><a href="#master-asia">Master Asia</a></li>
       <li><a href="#film">Wideo</a></li>
+      <li><a href="#about">O mnie</a></li>
     </ul>
     <details class="site-bar-menu">
-      <summary>Projekty <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <summary>Menu <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <ul>
         <li><a href="#mulembe">Mulembe</a></li>
         <li><a href="#forty-nine">49 - Focus Booster</a></li>
@@ -239,6 +240,7 @@
         <li><a href="#bieg">Bieg Niepodległości</a></li>
         <li><a href="#master-asia">Master Asia</a></li>
         <li><a href="#film">Wideo</a></li>
+        <li><a href="#about">O mnie</a></li>
       </ul>
     </details>
     <span class="site-bar-end">
@@ -250,7 +252,10 @@
 
   <header class="hero">
     <nav class="hero-nav" aria-label="Główna">
-      <a href="#work">Projekty</a>
+      <span class="hero-nav-start">
+        <a href="#work">Projekty</a>
+        <a href="#about">O mnie</a>
+      </span>
       <a class="wordmark" href="#about" translate="no">Artur Pereć</a>
       <span class="hero-nav-end">
         <a href="#contact">Kontakt</a>
@@ -496,6 +501,6 @@
   </footer>
 
 
-  <script src="../script.js?v=27" defer></script>
+  <script src="../script.js?v=28" defer></script>
 </body>
 </html>
