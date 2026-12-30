@@ -114,7 +114,7 @@ a, button, label { touch-action: manipulation; }
 
 /* ---------- Site bar ---------- */
 
-/* The name, the four projects and one action; it slides in once the hero, which has its own nav, is behind */
+/* The name, the projects, the film and one action; it slides in once the hero, which has its own nav, is behind */
 /* Without the script it simply sits at the top in the flow, above the hero */
 .site-bar {
   position: sticky;
@@ -167,6 +167,20 @@ a, button, label { touch-action: manipulation; }
 .site-bar-contact:active { transform: scale(.97); }
 
 .site-bar-menu { display: none; }
+
+.site-bar-links a { white-space: nowrap; }
+
+/* Below 1280px the six links no longer fit on one line, so they move into the Projects menu, as on phones */
+@media (max-width: 1279px) {
+  .site-bar-links { display: none; }
+  .site-bar-menu { display: block; }
+  .site-bar-menu summary { display: flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding: 0 .25rem; list-style: none; cursor: pointer; }
+  .site-bar-menu summary::-webkit-details-marker { display: none; }
+  .site-bar-menu summary svg { width: .875rem; height: .875rem; transition: transform .2s var(--ease); }
+  .site-bar-menu[open] summary svg { transform: rotate(180deg); }
+  .site-bar-menu ul { position: absolute; top: 100%; right: 0; left: 0; display: grid; padding: .25rem var(--m) 1rem; background: var(--surface); }
+  .site-bar-menu ul a { display: flex; align-items: center; min-height: 3rem; }
+}
 
 /* ---------- Hero ---------- */
 
@@ -225,7 +239,7 @@ a, button, label { touch-action: manipulation; }
 }
 
 .hero-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.js .hero-film video { cursor: pointer; } /* a click on the picture plays or pauses it */
+.js .hero-film video, .js .project-video video { cursor: pointer; } /* a click on the picture plays or pauses it */
 .video-controls[hidden] { display: none; }
 
 .hero-copy {
@@ -648,14 +662,6 @@ a, button, label { touch-action: manipulation; }
 @media (max-width: 899px) {
   :root { --bar-h: 3.25rem; }
   .site-bar { grid-template-columns: 1fr auto auto; gap: .75rem; }
-  .site-bar-links { display: none; }
-  .site-bar-menu { display: block; }
-  .site-bar-menu summary { display: flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding: 0 .25rem; list-style: none; cursor: pointer; }
-  .site-bar-menu summary::-webkit-details-marker { display: none; }
-  .site-bar-menu summary svg { width: .875rem; height: .875rem; transition: transform .2s var(--ease); }
-  .site-bar-menu[open] summary svg { transform: rotate(180deg); }
-  .site-bar-menu ul { position: absolute; top: 100%; right: 0; left: 0; display: grid; padding: .25rem var(--m) 1rem; background: var(--surface); }
-  .site-bar-menu ul a { display: flex; align-items: center; min-height: 3rem; }
   .site-bar-contact { min-height: 2.25rem; padding: 0 .875rem; }
   .site-bar-end { gap: .5rem; }
   .site-bar-end .lang-switch { padding: 0 .125rem; }

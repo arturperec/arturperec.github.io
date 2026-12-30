@@ -46,41 +46,8 @@ siteMenu.addEventListener('keydown', event => {
   siteMenu.querySelector('summary').focus()
 })
 
-// Work: the 49 video plays only while it is on screen, and the visitor can pause it or turn the sound on
-const video = document.querySelector('.project-video video')
-const videoToggle = document.querySelector('.video-toggle')
-const videoSound = document.querySelector('.video-sound')
-let videoPaused = reduceMotion
-let videoVisible = false
-
-// Phones get the vertical cut, so they get its poster too; only the one this screen needs is fetched
+// Phones get the vertical cuts, so they get their posters too; only the one this screen needs is fetched
 const phoneScreen = matchMedia('(max-width: 899px)').matches
-video.poster = phoneScreen ? video.dataset.posterPhone : video.dataset.poster
-
-function syncVideo() {
-  if (videoVisible && !videoPaused) {
-    video.preload = 'auto'
-    video.play().catch(() => {})
-  } else {
-    video.pause()
-  }
-  videoToggle.textContent = videoPaused ? say.play : say.pause
-  videoToggle.setAttribute('aria-pressed', String(videoPaused))
-}
-
-videoToggle.addEventListener('click', () => {
-  videoPaused = !videoPaused
-  syncVideo()
-})
-
-// Browsers only allow sound after a tap, so the video starts muted and this button unmutes it
-videoSound.addEventListener('click', () => {
-  video.muted = !video.muted
-  videoSound.textContent = video.muted ? say.soundOff : say.soundOn
-  videoSound.setAttribute('aria-pressed', String(!video.muted))
-  if (!video.muted) videoPaused = false
-  syncVideo()
-})
 
 // A video counts as watched only while most of it is on screen, so it pauses as soon as the visitor scrolls on
 // to another section. Measured against the screen too, so a video taller than the screen can still play.
@@ -88,58 +55,61 @@ const VIEW_STEPS = [0, 0.2, 0.4, 0.6, 0.8, 1]
 const mostlyOnScreen = entry =>
   entry.isIntersecting && entry.intersectionRect.height >= 0.6 * Math.min(entry.boundingClientRect.height, entry.rootBounds.height)
 
-new IntersectionObserver(([entry]) => {
-  videoVisible = mostlyOnScreen(entry)
-  syncVideo()
-}, { threshold: VIEW_STEPS }).observe(video)
+// One player for each film: it plays only while on screen, the button and a click on the picture pause it,
+// and the sound button (where there is one) unmutes it. Films marked data-restart start from the top with sound.
+function player(video, toggle, sound, { startAfterLoad = false } = {}) {
+  let paused = reduceMotion
+  let visible = false
+  video.controls = false
+  toggle.parentElement.hidden = false
+  video.poster = phoneScreen ? video.dataset.posterPhone : video.dataset.poster
 
-// Hero: the film starts by itself once the page has loaded, muted, and plays only while it is on screen.
-// Its poster is its first frame. Turning the sound on starts it from the top, and a click on the picture plays or pauses it.
-const heroFilm = document.querySelector('.hero-film video')
-const heroToggle = document.querySelector('.hero-toggle')
-const heroSound = document.querySelector('.hero-sound')
-let heroPaused = reduceMotion
-let heroVisible = false
-
-heroFilm.controls = false
-heroToggle.parentElement.hidden = false
-heroFilm.poster = phoneScreen ? heroFilm.dataset.posterPhone : heroFilm.dataset.poster
-
-function syncHero() {
-  if (heroVisible && !heroPaused) {
-    heroFilm.preload = 'auto'
-    heroFilm.play().catch(() => {})
-  } else {
-    heroFilm.pause()
+  function sync() {
+    if (visible && !paused) {
+      video.preload = 'auto'
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+    toggle.textContent = paused ? say.play : say.pause
+    toggle.setAttribute('aria-pressed', String(paused))
   }
-  heroToggle.textContent = heroPaused ? say.play : say.pause
-  heroToggle.setAttribute('aria-pressed', String(heroPaused))
+
+  function flip() {
+    paused = !paused
+    sync()
+  }
+
+  toggle.addEventListener('click', flip)
+  video.addEventListener('click', flip)
+
+  // Browsers only allow sound after a tap, so the film starts muted and this button unmutes it
+  sound?.addEventListener('click', () => {
+    video.muted = !video.muted
+    sound.textContent = video.muted ? say.soundOff : say.soundOn
+    sound.setAttribute('aria-pressed', String(!video.muted))
+    if (!video.muted) {
+      if ('restart' in video.dataset) video.currentTime = 0
+      paused = false
+    }
+    sync()
+  })
+
+  sync()
+  const watch = () => new IntersectionObserver(([entry]) => {
+    visible = mostlyOnScreen(entry)
+    sync()
+  }, { threshold: VIEW_STEPS }).observe(video)
+  if (startAfterLoad) whenLoaded(watch)
+  else watch()
 }
 
-function toggleHero() {
-  heroPaused = !heroPaused
-  syncHero()
-}
+// Hero: the showreel, without sound, starts by itself once the page has loaded. Its poster is its first frame.
+player(document.querySelector('.hero-film video'), document.querySelector('.hero-toggle'), null, { startAfterLoad: true })
 
-heroToggle.addEventListener('click', toggleHero)
-heroFilm.addEventListener('click', toggleHero)
-
-heroSound.addEventListener('click', () => {
-  heroFilm.muted = !heroFilm.muted
-  heroSound.textContent = heroFilm.muted ? say.soundOff : say.soundOn
-  heroSound.setAttribute('aria-pressed', String(!heroFilm.muted))
-  if (!heroFilm.muted) {
-    heroFilm.currentTime = 0
-    heroPaused = false
-  }
-  syncHero()
-})
-
-syncHero()
-whenLoaded(() => new IntersectionObserver(([entry]) => {
-  heroVisible = mostlyOnScreen(entry)
-  syncHero()
-}, { threshold: VIEW_STEPS }).observe(heroFilm))
+// Work and Video production: the 49 trailer and the film, each with its own buttons
+document.querySelectorAll('.project-video').forEach(media =>
+  player(media.querySelector('video'), media.querySelector('.video-toggle'), media.querySelector('.video-sound')))
 
 // Entrances: the parts of each section rise in turn as the section arrives
 const groups = new Map()

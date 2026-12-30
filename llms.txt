@@ -1,20 +1,25 @@
 # Artur Pereć
 
-> Artur Pereć makes apps for Mac, Windows, iPhone and Android, and the website that goes with each one. He takes each product the whole way: product design, engineering, website, App Store and Google Play listings, release notes and support, working with a team of AI coding agents.
+> Artur Pereć designs and builds websites, redesigns and apps for Mac, Windows, iPhone and Android, and produces short promotional films. He takes each project the whole way: product design, engineering, website, App Store and Google Play listings, release notes and support, working with a team of AI coding agents.
 
-This site is his portfolio, in English and Polish. It shows four products, a 35-second film of these and his other projects, and a contact form. He also takes on larger IT projects and AI integration for companies, websites, apps, design and courses.
+This site is his portfolio, in English and Polish. It opens with a 30-second showreel of his websites, then shows his apps, websites and a redesign concept, a 35-second promotional film, and a contact form. He also takes on larger IT projects and AI integration for companies, websites, redesigns, apps, video and training.
 
 ## Pages
 
-- [Portfolio (English)](https://arturperec.github.io/): the four products, the film, an about section and the contact form
+- [Portfolio (English)](https://arturperec.github.io/): the showreel, the work, the film, an about section and the contact form
 - [Portfolio (Polish)](https://arturperec.github.io/pl/): the same page in Polish
 
 ## Work
 
-- [Mulembe](https://mulembe-app.github.io/): a calm, native Mac terminal for running Claude Code, Codex and other AI coding agents side by side. macOS app; 14 days free, then from $2.99 a month
+- [Mulembe](https://mulembe-app.github.io/): a native Mac terminal that runs Claude Code, Codex and other AI coding agents side by side and turns a pane orange when its agent needs attention. macOS app; 14 days free, then from $2.99 a month
 - [49 - Focus Booster](https://49game.github.io/): a one-minute focus game for iPhone and Android, finding 1 to 49 in order on a shuffled board. Free on the [App Store](https://apps.apple.com/app/id6823997426) and [Google Play](https://play.google.com/store/apps/details?id=com.arturperec.fortynine)
 - [Dozelight](https://dozelight.github.io/): a menu bar app that warms the screen past Night Shift, down to candlelight and pure red. macOS and Windows; 14 days free, then $9.99 once
 - [Bieg Niepodległości RUNPOLAND](https://biegniepodleglosci.pl/): the website of a 10 km run through Poznań on Polish Independence Day; custom WordPress theme, content, SEO and UX
+- [Master Asia](https://arturperec.github.io/master-asia/): a redesign concept (a proposal, not the restaurants' live site) for a group of Asian restaurants in Dębno, Myślibórz and Chojna; menus for each location, online ordering and table reservations, guest reviews, in Polish, English and German
+
+## Video
+
+- [I asked AI what my job is](https://arturperec.github.io/assets/film.mp4): a 35-second promotional film about his work, in landscape and vertical versions
 
 ## Contact
 
