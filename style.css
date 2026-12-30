@@ -291,23 +291,50 @@ a, button, label { touch-action: manipulation; }
 
 .hero-copy p { max-width: 40ch; margin: 2.25rem 0 2rem; }
 
-/* A project's screenshots, shown whole: width and height stay auto, so the max sizes keep their proportions */
-.shots {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  padding: clamp(1.25rem, 7%, 4rem);
+/* A project's screenshots, one under the other and all equally wide. The width comes from the column, never from the
+   picture file the browser happened to pick; on a wide, low window it is limited so that a picture still fits on screen */
+.shots { display: grid; gap: clamp(1rem, 2vw, 2rem); width: min(100%, max(20rem, (100svh - 8rem) * 1.6)); margin-inline: auto; }
+.shots img { display: block; width: 100%; height: auto; }
+
+/* The script makes each one a button that opens it large */
+.shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); cursor: zoom-in; }
+.shot-icon {
+  position: absolute; right: 0; bottom: 0;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  background: var(--bg);
+  transition: opacity .2s;
+}
+.shot-icon svg, .viewer-close svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+@media (hover: none) {
+  .shot-icon { width: 2rem; height: 2rem; }
+  .shot-icon svg { width: .8rem; height: .8rem; }
+}
+@media (hover: hover) {
+  .shot-icon { opacity: 0; }
+  .shot:hover .shot-icon, .shot:focus-visible .shot-icon { opacity: 1; }
 }
 
-.shots img { flex: none; width: auto; height: auto; max-width: calc(50% - .5rem); max-height: 100%; }
+.viewer {
+  width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0;
+  overflow: auto; overscroll-behavior: contain;
+  background: color-mix(in oklab, var(--c, #14375f) 38%, #06080a);
+  color: #f4f3f0;
+  cursor: zoom-out;
+}
+.viewer[open] { display: grid; animation: viewer-in .2s ease-out; }
+.viewer img { display: block; margin: auto; width: min(100vw - 6rem, (100svh - 2rem) * var(--ratio)); height: auto; }
+.viewer-close {
+  position: fixed; top: 0; right: 0;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0;
+  background: #06080a; color: inherit; cursor: pointer;
+}
+:root:has(.viewer[open]) { overflow: hidden; }
+@keyframes viewer-in { from { opacity: 0; } }
 
-.shots img:only-child { max-width: 100%; }
-
-.shots-stack { flex-direction: column; }
-.shots-stack img { max-width: 100%; max-height: calc(50% - .5rem); }
+/* Upright phones: larger than the screen is wide, to be moved with a finger */
+@media (max-width: 899px) and (orientation: portrait) {
+  .viewer img { width: calc(62svh * var(--ratio)); max-width: none; }
+}
 
 /* ---------- The colours ---------- */
 
@@ -379,8 +406,7 @@ a, button, label { touch-action: manipulation; }
 }
 
 /* The pictures stand straight on the colour, without a dark field behind them */
-#work .project-media:not(.project-video) { background: none; overflow: visible; }
-#work .shots { padding: 0; }
+#work .project-media:not(.project-video) { aspect-ratio: auto; background: none; overflow: visible; }
 #work .shots img { box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / .38); }
 #work .project-video { box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / .32); }
 
@@ -408,7 +434,8 @@ a, button, label { touch-action: manipulation; }
   background: var(--field);
 }
 
-.project-text { grid-row: 1; grid-column: 8 / 13; padding-left: clamp(0px, 2vw, 2.5rem); }
+/* Beside pictures taller than the screen, the words stay in view */
+.project-text { position: sticky; top: 6rem; bottom: 3rem; grid-row: 1; grid-column: 8 / 13; padding-left: clamp(0px, 2vw, 2.5rem); }
 
 .project:nth-of-type(even) .project-media { grid-column: 6 / 13; }
 .project:nth-of-type(even) .project-text { grid-column: 1 / 6; padding: 0 clamp(0px, 2vw, 2.5rem) 0 0; }
@@ -464,8 +491,6 @@ a, button, label { touch-action: manipulation; }
 
 .video-controls button:hover { color: var(--accent); }
 
-.project-media .shots { transition: transform .6s var(--ease); }
-.project-media:hover .shots { transform: scale(1.015); }
 
 /* ---------- Dozelight demo ---------- */
 
@@ -797,7 +822,7 @@ a, button, label { touch-action: manipulation; }
   .project-media,
   .project:nth-of-type(even) .project-media { grid-row: 1; grid-column: 1 / -1; }
   .project-text,
-  .project:nth-of-type(even) .project-text { grid-row: 2; grid-column: 1 / -1; padding: 1.75rem 0 0; }
+  .project:nth-of-type(even) .project-text { position: static; grid-row: 2; grid-column: 1 / -1; padding: 1.75rem 0 0; }
   .project-video { aspect-ratio: 9 / 16; width: min(100%, 27.5rem); }
 
   .demo-controls, .demo-stage { grid-column: 1 / -1; }
@@ -843,8 +868,8 @@ a, button, label { touch-action: manipulation; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .shots, .mac::after, .page-tint { transition: none; }
-  .project-media:hover .shots { transform: none; }
+  .shot-icon, .mac::after, .page-tint { transition: none; }
+  .viewer[open] { animation: none; }
   .js [data-rise] { opacity: 1; transform: none; transition: none; }
   .js .site-bar, .site-bar-menu summary svg { transition: none; }
   .ask-next { transition: none; }

@@ -2,12 +2,12 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // The words the script writes into the page, in the page's language (/pl/ is the Polish page)
 const say = document.documentElement.lang === 'pl' ? {
-  play: 'Odtwórz', pause: 'Pauza',
+  play: 'Odtwórz', pause: 'Pauza', enlarge: 'Powiększ', close: 'Zamknij',
   sending: 'Wysyłanie…',
   sent: 'Dzięki, wiadomość jest w drodze. Wkrótce odpiszę e-mailem.',
   failed: 'Nie udało się wysłać. Spróbuj jeszcze raz albo napisz na artur.g.perec@gmail.com.',
 } : {
-  play: 'Play', pause: 'Pause',
+  play: 'Play', pause: 'Pause', enlarge: 'Enlarge', close: 'Close',
   sending: 'Sending…',
   sent: 'Thanks, your message is on its way. I’ll reply by email soon.',
   failed: 'That didn’t go through. Please try again, or email me at artur.g.perec@gmail.com.',
@@ -61,6 +61,36 @@ siteMenu.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !siteMenu.open) return
   siteMenu.open = false
   siteMenu.querySelector('summary').focus()
+})
+
+// A click on a project's picture opens it as large as the screen allows; a click, the cross or Escape closes it
+const viewer = document.createElement('dialog')
+viewer.className = 'viewer'
+viewer.innerHTML = `<img alt=""><button class="viewer-close" type="button" aria-label="${say.close}" title="${say.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10m0-10L3 13"/></svg></button>`
+viewer.addEventListener('click', () => viewer.close())
+document.body.append(viewer)
+
+document.querySelectorAll('.shots img').forEach(img => {
+  const shot = document.createElement('button')
+  shot.type = 'button'
+  shot.className = 'shot'
+  shot.title = say.enlarge
+  shot.setAttribute('aria-label', `${say.enlarge}: ${img.alt}`)
+  img.replaceWith(shot)
+  shot.append(img)
+  shot.insertAdjacentHTML('beforeend', '<span class="shot-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2H14v4.5M14 2 9 7M6.5 14H2V9.5M2 14l5-5"/></svg></span>')
+  shot.addEventListener('click', () => {
+    const large = viewer.querySelector('img')
+    large.width = img.getAttribute('width')
+    large.height = img.getAttribute('height')
+    large.alt = img.alt
+    large.src = img.srcset.split(',').pop().trim().split(' ')[0] // the largest file
+    viewer.setAttribute('aria-label', img.alt)
+    viewer.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'))
+    viewer.style.setProperty('--c', getComputedStyle(shot).getPropertyValue('--c'))
+    viewer.showModal()
+    viewer.scrollTo(0, 0)
+  })
 })
 
 // Phones get the vertical cuts, so they get their posters too; only the one this screen needs is fetched
