@@ -32,7 +32,7 @@
   <link rel="preload" as="image" href="assets/img/showreel-vertical-720.webp?v=3" media="(max-width: 899px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on each deploy, so no browser pairs a new page with an old cached stylesheet or script -->
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=25">
   <!-- Who this is and what he made, for search engines and AI assistants: the person, his work and the two films -->
   <script type="application/ld+json">
   {
@@ -265,7 +265,7 @@
         <source src="assets/showreel.mp4?v=3" type="video/mp4">
       </video>
       <div class="video-controls" hidden>
-        <button class="hero-toggle" type="button" aria-pressed="false">Pause</button>
+        <button class="hero-toggle" type="button" aria-label="Pause" title="Pause"><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4L14 8z"/></svg></button>
       </div>
     </figure>
     <div class="hero-copy">
@@ -301,8 +301,8 @@
             <source src="assets/49-promo.mp4?v=2" type="video/mp4">
           </video>
           <div class="video-controls">
-            <button class="video-sound" type="button" aria-pressed="false">Sound off</button>
-            <button class="video-toggle" type="button" aria-pressed="false">Pause</button>
+            <button class="video-sound" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5.5h2.8L8 2v12l-4.2-3.5H1z"/><path class="icon-waves" d="M10.4 5.2a4 4 0 0 1 0 5.6M12.4 3.2a6.8 6.8 0 0 1 0 9.6"/><path class="icon-muted" d="m10.6 6 4 4m0-4-4 4"/></svg></button>
+            <button class="video-toggle" type="button" aria-label="Pause" title="Pause"><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4L14 8z"/></svg></button>
           </div>
         </div>
         <div class="project-text">
@@ -417,8 +417,8 @@
             <source src="assets/film.mp4" type="video/mp4">
           </video>
           <div class="video-controls">
-            <button class="video-sound" type="button" aria-pressed="false">Sound off</button>
-            <button class="video-toggle" type="button" aria-pressed="false">Pause</button>
+            <button class="video-sound" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5.5h2.8L8 2v12l-4.2-3.5H1z"/><path class="icon-waves" d="M10.4 5.2a4 4 0 0 1 0 5.6M12.4 3.2a6.8 6.8 0 0 1 0 9.6"/><path class="icon-muted" d="m10.6 6 4 4m0-4-4 4"/></svg></button>
+            <button class="video-toggle" type="button" aria-label="Pause" title="Pause"><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4L14 8z"/></svg></button>
           </div>
         </div>
         <div class="project-text">
@@ -496,6 +496,6 @@
   </footer>
 
 
-  <script src="script.js?v=23" defer></script>
+  <script src="script.js?v=25" defer></script>
 </body>
 </html>

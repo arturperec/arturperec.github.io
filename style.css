@@ -135,10 +135,17 @@ a, button, label { touch-action: manipulation; }
   position: fixed;
   visibility: hidden;
   transform: translateY(-100%);
-  transition: transform .35s var(--ease), visibility 0s .35s;
+  transition: transform .35s var(--ease), background-color .5s, visibility 0s .35s;
 }
 
 .js .site-bar.is-shown { visibility: visible; transform: none; transition-delay: 0s; }
+
+/* Over the work the bar takes the colour under it (the script sets --tone and --tone-accent) */
+.site-bar.is-toned {
+  --bg: var(--tone); --surface: var(--tone); --ink: #f4f3f0; --muted: rgb(255 255 255 / .76); --line: rgb(255 255 255 / .3);
+  --accent: var(--tone-accent); --accent-ink: #1c140c; --accent-hover: #fff;
+  color: var(--ink);
+}
 .js:not(.is-ready) .site-bar { transition: none; } /* no slide during the first paint, e.g. a reload restoring the place */
 
 .site-bar a { text-decoration: none; transition: color .2s; }
@@ -186,25 +193,15 @@ a, button, label { touch-action: manipulation; }
 
 /* The nav, the film and the words under it. The nav and the film fit one screen together, the film whole. */
 /* The hero takes the showreel's own dark background, in both themes, so the film has no visible frame. The script
-   moves --film along with the film: each project in it has its own light. The values are the film's edge
-   colours as a browser paints them (compression moves the dark ones a little). */
+   moves --film along with the film: each project in it has its own light. This is the overview's colour. */
 .hero {
   --film: #0a191a;
   --ink: #e4ebee; --muted: #98a8af; --line: #34444b;
   --accent: #5bbfc8; --accent-ink: #062024; --accent-hover: #86d3da;
-  padding: 0 var(--m) clamp(5rem, 9vw, 8rem);
+  padding: 0 var(--m);
   background-color: var(--film);
   color: var(--ink);
-  transition: background-color 1.1s ease-in-out;
 }
-.hero[data-film="1"] { --film: #1a1910; }
-.hero[data-film="2"] { --film: #1f1112; }
-.hero[data-film="3"] { --film: #1a1a11; }
-.hero[data-film="4"] { --film: #111623; }
-.hero[data-film="5"] { --film: #1e180e; }
-
-/* In the dark theme the hero runs into the page without an edge */
-:root[data-theme="dark"] .hero { background-image: linear-gradient(transparent calc(100% - 16rem), var(--bg)); }
 
 .hero-nav {
   min-height: 4.75rem;
@@ -276,7 +273,10 @@ a, button, label { touch-action: manipulation; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: clamp(4rem, 9vw, 8rem);
+  margin: 0 calc(-1 * var(--m));
+  padding: clamp(6rem, 12vw, 11rem) var(--m) clamp(3rem, 6vw, 5rem);
+  background-color: var(--blue);
+  background-image: linear-gradient(in oklab, var(--film), color-mix(in oklab, var(--film) 82%, var(--blue)) 12%, color-mix(in oklab, var(--film) 18%, var(--blue)) 48%, var(--blue) 62%);
   text-align: center;
 }
 
@@ -305,6 +305,77 @@ a, button, label { touch-action: manipulation; }
 
 .shots-stack { flex-direction: column; }
 .shots-stack img { max-width: 100%; max-height: calc(50% - .5rem); }
+
+/* ---------- The colours ---------- */
+
+/* From the film down through the work the page is one run of colour: deep blue under the headline, then each project
+   in its own colour, each blending into the next half-way. The text on it is light in both themes. */
+:root {
+  --blue: #14375f;
+  --mulembe: #38297a;
+  --forty-nine: #6e4c16;
+  --dozelight: #87390f;
+  --bieg: #7f152b;
+  --master-asia: #574214;
+
+  /* where two of them meet; violet and gold would meet in grey, so they go through plum */
+  --blue-violet: color-mix(in oklab, var(--blue), var(--mulembe));
+  --violet-gold: #64354c;
+  --gold-orange: color-mix(in oklab, var(--forty-nine), var(--dozelight));
+  --orange-red: color-mix(in oklab, var(--dozelight), var(--bieg));
+  --red-bronze: color-mix(in oklab, var(--bieg), var(--master-asia));
+
+  /* the way out of the last one into the page: a light gold by day, straight into the dark at night */
+  --out-1: #8a692a;
+  --out-2: #cfae72;
+  --out-3: #efe2c6;
+}
+
+:root[data-theme="dark"] {
+  --out-1: color-mix(in oklab, var(--master-asia) 78%, var(--bg));
+  --out-2: color-mix(in oklab, var(--master-asia) 40%, var(--bg));
+  --out-3: color-mix(in oklab, var(--master-asia) 12%, var(--bg));
+}
+
+#work {
+  --ink: #f4f3f0; --line: rgb(255 255 255 / .3);
+  margin-top: 0;
+  background-color: var(--blue);
+  color: var(--ink);
+}
+
+#work .project {
+  --muted: color-mix(in oklab, #fff 76%, var(--c));
+  --bg: var(--c); /* the video's buttons */
+  margin: 0 calc(-1 * var(--m));
+  padding: clamp(5rem, 9vw, 8.5rem) var(--m);
+  scroll-margin-top: calc(-1 * clamp(2.5rem, 5vw, 5rem));
+  background-color: var(--c);
+  background-image: linear-gradient(in oklab, var(--in), var(--c) 30%, var(--c) 70%, var(--out));
+}
+
+#work #mulembe { --c: var(--mulembe); --in: var(--blue-violet); --out: var(--violet-gold); --accent: #ffb36b; }
+#work #forty-nine { --c: var(--forty-nine); --in: var(--violet-gold); --out: var(--gold-orange); --accent: #f6d596; }
+#work #dozelight { --c: var(--dozelight); --in: var(--gold-orange); --out: var(--orange-red); --accent: #ffc08c; }
+#work #bieg { --c: var(--bieg); --in: var(--orange-red); --out: var(--red-bronze); --accent: #ffb3b8; }
+#work #master-asia { --c: var(--master-asia); --in: var(--red-bronze); --out: var(--master-asia); --accent: #ecd092; }
+
+/* The title's blue meets the first project's half-way mix; the last colour eases out into the page */
+#work .work-title { --c: var(--blue); --accent: #7fd3da; margin: 0 calc(-1 * var(--m)); padding: clamp(4rem, 8vw, 7rem) var(--m) clamp(2rem, 4vw, 4rem); background-image: linear-gradient(in oklab, var(--blue) 40%, var(--blue-violet)); }
+#work::after {
+  content: "";
+  display: block;
+  height: clamp(16rem, 34vw, 30rem);
+  margin: 0 calc(-1 * var(--m));
+  background-color: var(--bg);
+  background-image: linear-gradient(in oklab, var(--master-asia), var(--out-1) 26%, var(--out-2) 54%, var(--out-3) 80%, var(--bg));
+}
+
+/* The pictures stand straight on the colour, without a dark field behind them */
+#work .project-media:not(.project-video) { background: none; overflow: visible; }
+#work .shots { padding: 0; }
+#work .shots img { box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / .38); }
+#work .project-video { box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / .32); }
 
 /* ---------- Work ---------- */
 
@@ -365,17 +436,24 @@ a, button, label { touch-action: manipulation; }
 .video-controls { position: absolute; right: 0; bottom: 0; display: flex; gap: 2px; }
 
 .video-controls button {
-  min-height: 2.75rem;
-  padding: 0 1.125rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   border: 0;
   background: var(--bg);
   color: var(--ink);
-  font: inherit;
-  font-size: var(--step-small);
-  font-weight: 500;
   cursor: pointer;
   transition: color .2s;
 }
+
+.video-controls svg { width: 1rem; height: 1rem; fill: currentColor; }
+.video-controls .is-paused .icon-pause,
+.video-controls button:not(.is-paused) .icon-play { display: none; }
+.icon-waves, .icon-muted { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.video-sound[aria-pressed="true"] .icon-muted,
+.video-sound[aria-pressed="false"] .icon-waves { display: none; }
 
 .video-controls button:hover { color: var(--accent); }
 
@@ -708,6 +786,7 @@ a, button, label { touch-action: manipulation; }
   .hero-copy .button { align-self: stretch; justify-content: center; }
 
   .project { margin-top: 4.5rem; }
+  #work .project { padding-block: 4rem; scroll-margin-top: -2rem; }
   .project-media,
   .project:nth-of-type(even) .project-media { grid-row: 1; grid-column: 1 / -1; }
   .project-text,

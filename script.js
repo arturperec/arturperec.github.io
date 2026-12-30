@@ -2,12 +2,12 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // The words the script writes into the page, in the page's language (/pl/ is the Polish page)
 const say = document.documentElement.lang === 'pl' ? {
-  play: 'Odtwórz', pause: 'Pauza', soundOff: 'Dźwięk wył.', soundOn: 'Dźwięk wł.',
+  play: 'Odtwórz', pause: 'Pauza',
   sending: 'Wysyłanie…',
   sent: 'Dzięki, wiadomość jest w drodze. Wkrótce odpiszę e-mailem.',
   failed: 'Nie udało się wysłać. Spróbuj jeszcze raz albo napisz na artur.g.perec@gmail.com.',
 } : {
-  play: 'Play', pause: 'Pause', soundOff: 'Sound off', soundOn: 'Sound on',
+  play: 'Play', pause: 'Pause',
   sending: 'Sending…',
   sent: 'Thanks, your message is on its way. I’ll reply by email soon.',
   failed: 'That didn’t go through. Please try again, or email me at artur.g.perec@gmail.com.',
@@ -38,6 +38,22 @@ const watchProject = new IntersectionObserver(entries => entries.forEach(entry =
     entry.isIntersecting ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'))
 }), { rootMargin: '-45% 0px -54% 0px' })
 document.querySelectorAll('.project').forEach(project => watchProject.observe(project))
+
+// Over the work the bar takes the colour of the part right under it, and gives it back to the page after the last one
+const toned = document.querySelectorAll('#work .work-title, #work .project')
+const under = new Set()
+const watchTone = new IntersectionObserver(entries => {
+  entries.forEach(entry => under[entry.isIntersecting ? 'add' : 'delete'](entry.target))
+  const part = [...under].pop()
+  siteBar.classList.toggle('is-toned', Boolean(part))
+  if (part) {
+    const style = getComputedStyle(part)
+    siteBar.style.setProperty('--tone', style.getPropertyValue('--c'))
+    siteBar.style.setProperty('--tone-accent', style.getPropertyValue('--accent'))
+  }
+  drawTheme()
+}, { rootMargin: '-8% 0px -91% 0px' })
+toned.forEach(part => watchTone.observe(part))
 
 // The phone menu closes once a project is picked, or with Escape
 siteMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { siteMenu.open = false }))
@@ -72,8 +88,9 @@ function player(video, toggle, sound, { startAfterLoad = false } = {}) {
     } else {
       video.pause()
     }
-    toggle.textContent = paused ? say.play : say.pause
-    toggle.setAttribute('aria-pressed', String(paused))
+    toggle.classList.toggle('is-paused', paused) // shows the play icon
+    toggle.title = paused ? say.play : say.pause
+    toggle.setAttribute('aria-label', toggle.title)
   }
 
   function flip() {
@@ -87,7 +104,6 @@ function player(video, toggle, sound, { startAfterLoad = false } = {}) {
   // Browsers only allow sound after a tap, so the film starts muted and this button unmutes it
   sound?.addEventListener('click', () => {
     video.muted = !video.muted
-    sound.textContent = video.muted ? say.soundOff : say.soundOn
     sound.setAttribute('aria-pressed', String(!video.muted))
     if (!video.muted) {
       if ('restart' in video.dataset) video.currentTime = 0
@@ -109,12 +125,23 @@ function player(video, toggle, sound, { startAfterLoad = false } = {}) {
 const showreel = document.querySelector('.hero-film video')
 player(showreel, document.querySelector('.hero-toggle'), null, { startAfterLoad: true })
 
-// The hero's background follows the film: 0 is the overview, 1 to 5 the projects. The camera leaves the overview
-// at 1.9 s and moves on every 5.29 s (OPEN and MOVE + STOP in the showreel's source)
-showreel.addEventListener('timeupdate', () => {
-  const place = Math.floor((showreel.currentTime - 1.9) / 5.29) + 1
-  hero.dataset.film = place > 0 && place < 6 ? place : 0
-})
+// The hero's background follows the film, frame by frame: the colours of its edges (as a browser paints them) for the
+// overview, the five projects and the overview again. The camera first moves at 1.9 s, then every 5.29 s, for 1.15 s
+// (OPEN, MOVE + STOP and MOVE in the showreel's source, which mixes its colours the same way).
+const FILM = [[10, 25, 26], [26, 25, 16], [31, 17, 18], [26, 26, 17], [17, 22, 35], [30, 24, 14], [10, 25, 26]]
+let filmColour = ''
+function followFilm() {
+  const t = Math.max(0, showreel.currentTime - 1.9)
+  const i = Math.min(5, Math.floor(t / 5.29))
+  const x = Math.min(1, (t - i * 5.29) / 1.15)
+  const k = x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2
+  const colour = `rgb(${FILM[i].map((v, n) => Math.round(v + (FILM[i + 1][n] - v) * k))})`
+  if (colour !== filmColour) hero.style.setProperty('--film', filmColour = colour)
+}
+if ('requestVideoFrameCallback' in showreel) {
+  const next = () => showreel.requestVideoFrameCallback(() => { followFilm(); next() })
+  next()
+} else showreel.addEventListener('timeupdate', followFilm)
 
 // Work and Video production: the 49 trailer and the film, each with its own buttons
 document.querySelectorAll('.project-video').forEach(media =>
@@ -231,7 +258,8 @@ function drawTheme() {
   themeButtons.forEach(button => button.setAttribute('aria-pressed', String(dark)))
   // the browser's own bars follow what is at the top: the dark hero, then the page
   const inHero = !siteBar.classList.contains('is-shown')
-  themeColor.content = inHero ? '#0a191a' : dark ? '#0e1518' : '#f7f9fa'
+  const tone = siteBar.classList.contains('is-toned') && siteBar.style.getPropertyValue('--tone').trim()
+  themeColor.content = inHero ? '#0a191a' : tone || (dark ? '#0e1518' : '#f7f9fa')
 }
 
 themeButtons.forEach(button => {
