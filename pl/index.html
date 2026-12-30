@@ -32,7 +32,7 @@
   <link rel="preload" as="image" href="../assets/img/showreel-pl-vertical-720.webp?v=3" media="(max-width: 899px)" fetchpriority="high">
   <link rel="preload" href="../assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on each deploy, so no browser pairs a new page with an old cached stylesheet or script -->
-  <link rel="stylesheet" href="../style.css?v=28">
+  <link rel="stylesheet" href="../style.css?v=29">
   <!-- Who this is and what he made, for search engines and AI assistants: the person, his work and the two films -->
   <script type="application/ld+json">
   {
@@ -335,6 +335,22 @@
           <p data-rise>Mała aplikacja na pasku menu, która ociepla ekran mocniej, niż pozwala Night Shift, aż do blasku świecy i czystej czerwieni. Dopasowuje się do twojej pory snu albo do zmierzchu i świtu, więc wieczór ociepla się sam. Na Maca i Windowsa, po angielsku i po polsku.</p>
           <p class="facts" data-rise>Aplikacja na macOS i Windows i jej strona · 14 dni za darmo, potem jednorazowo 39,99&nbsp;zł</p>
           <a class="visit" href="https://dozelight.github.io" data-rise>Odwiedź dozelight.github.io</a>
+          <div class="demo" id="try">
+            <h4 id="demo-title" data-rise>Wypróbuj Dozelight na tej&nbsp;stronie</h4>
+            <fieldset class="temps" data-rise>
+              <legend class="sr-only">Kolor ekranu</legend>
+              <label><input type="radio" name="temp" value="6500"><span>Światło dzienne</span></label>
+              <label><input type="radio" name="temp" value="2700"><span>Night Shift</span></label>
+              <label><input type="radio" name="temp" value="2000" checked><span>Świeca</span></label>
+              <label><input type="radio" name="temp" value="1600"><span>Ognisko</span></label>
+              <label><input type="radio" name="temp" value="1200"><span>Żar</span></label>
+              <label><input type="radio" name="temp" value="red"><span>Tylko czerwień</span></label>
+            </fieldset>
+            <label class="whole-page" data-rise>
+              <input type="checkbox" id="warm-page">
+              <span>Ociepl też całą stronę</span>
+            </label>
+          </div>
         </div>
       </article>
 
@@ -367,49 +383,6 @@
           <a class="visit" href="https://arturperec.github.io/master-asia/" data-rise>Zobacz koncepcję na arturperec.github.io/master-asia</a>
         </div>
       </article>
-    </section>
-
-    <section class="demo" id="try" aria-labelledby="demo-title">
-      <div class="demo-controls">
-        <h2 id="demo-title" data-rise>Wypróbuj Dozelight na tej&nbsp;stronie</h2>
-        <fieldset class="temps" data-rise>
-          <legend class="sr-only">Kolor ekranu</legend>
-          <label><input type="radio" name="temp" value="6500" checked><span>Światło dzienne</span></label>
-          <label><input type="radio" name="temp" value="2700"><span>Night Shift</span></label>
-          <label><input type="radio" name="temp" value="2000"><span>Świeca</span></label>
-          <label><input type="radio" name="temp" value="1600"><span>Ognisko</span></label>
-          <label><input type="radio" name="temp" value="1200"><span>Żar</span></label>
-          <label><input type="radio" name="temp" value="red"><span>Tylko czerwień</span></label>
-        </fieldset>
-        <label class="whole-page" data-rise>
-          <input type="checkbox" id="warm-page">
-          <span>Ociepl całą stronę, nie tylko ekran</span>
-        </label>
-      </div>
-
-      <div class="demo-stage" data-rise>
-        <div class="mac" data-ui>
-          <div class="mac-menubar">
-            <span class="mac-app">Wieczorne notatki</span>
-            <span class="mac-status">
-              <svg class="mac-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a6 6 0 0 0-6 6h12a6 6 0 0 0-6-6Zm-9 7.5h18v1.5H3zM11.25 3h1.5v3.5h-1.5zM4.4 6.5l1.06-1.06 2.47 2.47-1.06 1.06zm11.13 1.41 2.47-2.47 1.06 1.06-2.47 2.47z"/></svg>
-              <span class="mac-kelvin"></span>
-              <span>sob. 22:41</span>
-            </span>
-          </div>
-          <div class="mac-window">
-            <div class="mac-titlebar"><i></i><i></i><i></i></div>
-            <div class="mac-doc">
-              <p class="mac-meta">Dziś wieczorem · 6 min czytania</p>
-              <p class="mac-title">Spokojniejszy koniec dnia</p>
-              <p>Jest taki moment po zachodzie słońca, gdy światło za oknem robi się bursztynowe i wszystko jakby zwalnia. Ekrany jednak świecą tą samą jasną, dzienną bielą długo po tym, jak słońce zajdzie.</p>
-              <div class="mac-sunset"><span></span></div>
-              <p>Cieplejsze światło wieczorem jest łagodniejsze dla zmęczonych oczu. Późną nocą ekran świecący miękką czerwienią pozwala dokończyć rozdział albo odpisać na ostatnią wiadomość bez ostrego, południowego blasku.</p>
-              <p>Plan na jutro: krótki spacer przed kolacją, druga połowa powieści i światło zgaszone przed jedenastą.</p>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="work films" id="video" aria-labelledby="film-title">
@@ -501,6 +474,6 @@
   </footer>
 
 
-  <script src="../script.js?v=28" defer></script>
+  <script src="../script.js?v=29" defer></script>
 </body>
 </html>

@@ -21,27 +21,20 @@
   --m: clamp(1rem, 2vw, 1.75rem);
   --ease: cubic-bezier(.2, .7, .2, 1);
 
-  /* Dozelight demo: the tint multiplies over white, so each value is the screen's white at that temperature */
-  --tint: #ffffff;
-  --kelvin: "Off";
+  /* Dozelight demo: the tint multiplies over the page, so each value is a screen's white at that temperature */
+  --tint: rgb(255 137 14);
 }
 
-:root:has(input[value="2700"]:checked) { --tint: rgb(255 167 87); --kelvin: "2700K"; }
-:root:has(input[value="2000"]:checked) { --tint: rgb(255 137 14); --kelvin: "2000K"; }
-:root:has(input[value="1600"]:checked) { --tint: rgb(255 115 0); --kelvin: "1600K"; }
-:root:has(input[value="1200"]:checked) { --tint: rgb(255 86 0); --kelvin: "1200K"; }
-:root:has(input[value="red"]:checked) { --tint: rgb(255 0 0); --kelvin: "Red"; }
-
-/* The light of the mode picked in the demo, for the background around it: --mode-via is the half-way colour between the
-   last project's bronze and the mode, so the way from one to the other never turns grey */
-:root { --mode-to: #285d86; --via-to: #5c4a5e; --mode-accent: #ffe39a; }
-:root:has(input[value="2700"]:checked) { --mode-to: #7b5119; --via-to: #694a17; --mode-accent: #ffdc9e; }
-:root:has(input[value="2000"]:checked) { --mode-to: #87460a; --via-to: #70440f; --mode-accent: #ffcf8f; }
-:root:has(input[value="1600"]:checked) { --mode-to: #862f08; --via-to: #703a0f; --mode-accent: #ffc199; }
-:root:has(input[value="1200"]:checked) { --mode-to: #6c1a08; --via-to: #63300f; --mode-accent: #ffb59c; }
-:root:has(input[value="red"]:checked) { --mode-to: #500007; --via-to: #55240e; --mode-accent: #ff9c9c; }
-@property --mode { syntax: "<color>"; inherits: true; initial-value: #285d86; }
-@property --via { syntax: "<color>"; inherits: true; initial-value: #5c4a5e; }
+/* Each mode's tint, and its light in Dozelight's own section: --mode-to for the background, --mode-accent for what stands
+   out on it, --via-to for the way there from 49's gold, which must not turn grey */
+:root { --mode-to: #87400c; --mode-accent: #ffcb92; --via-to: color-mix(in oklab, #855d0c, var(--mode-to)); }
+:root:has(input[value="6500"]:checked) { --tint: #fff; --mode-to: #285d86; --mode-accent: #ffe39a; --via-to: #456343; }
+:root:has(input[value="2700"]:checked) { --tint: rgb(255 167 87); --mode-to: #754a1c; --mode-accent: #ffdc9e; }
+:root:has(input[value="1600"]:checked) { --tint: rgb(255 115 0); --mode-to: #842c08; --mode-accent: #ffc199; }
+:root:has(input[value="1200"]:checked) { --tint: rgb(255 86 0); --mode-to: #6c1a08; --mode-accent: #ffb59c; }
+:root:has(input[value="red"]:checked) { --tint: rgb(255 0 0); --mode-to: #500007; --mode-accent: #ff9c9c; }
+@property --mode { syntax: "<color>"; inherits: true; initial-value: #87400c; }
+@property --via { syntax: "<color>"; inherits: true; initial-value: #864f0c; }
 
 /* Dark: the same slate, at night. Everyone starts in light; the theme button switches (the pick sits on <html data-theme>) */
 :root[data-theme="dark"] {
@@ -49,10 +42,6 @@
   --accent: #5bbfc8; --accent-ink: #062024; --accent-hover: #86d3da;
   --field-light: #1b272c; --line: #34444b; color-scheme: dark;
 }
-
-/* The Polish page reads the menu bar the way Dozelight's Polish version does */
-:root:lang(pl) { --kelvin: "Wył."; }
-:root:lang(pl):has(input[value="red"]:checked) { --kelvin: "Czerwień"; }
 
 /* Switzer, served from this site (Fontshare's free licence allows it), so text doesn't wait on another domain */
 @font-face { font-family: Switzer; src: url("assets/fonts/switzer-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -354,19 +343,31 @@ a, button, label { touch-action: manipulation; }
   --blue: #14375f;
   --mulembe: #38297a;
   --forty-nine: #855d0c;
-  --dozelight: #87390f;
   --bieg: #7f152b;
   --master-asia: #574214;
 
   /* where two of them meet; violet and gold would meet in grey, so they go through plum */
   --blue-violet: color-mix(in oklab, var(--blue), var(--mulembe));
   --violet-gold: #64354c;
-  --gold-orange: color-mix(in oklab, var(--forty-nine), var(--dozelight));
-  --orange-red: color-mix(in oklab, var(--dozelight), var(--bieg));
   --red-bronze: color-mix(in oklab, var(--bieg), var(--master-asia));
+
+  /* the way out of the last one into the page: a light gold by day, straight into the dark at night */
+  --out-1: #8a692a;
+  --out-2: #cfae72;
+  --out-3: #efe2c6;
 }
 
+:root[data-theme="dark"] {
+  --out-1: color-mix(in oklab, var(--master-asia) 78%, var(--bg));
+  --out-2: color-mix(in oklab, var(--master-asia) 40%, var(--bg));
+  --out-3: color-mix(in oklab, var(--master-asia) 12%, var(--bg));
+}
+
+/* Dozelight's colour is the mode picked in its demo, and its neighbours blend into whichever it is */
 #work {
+  --mode: var(--mode-to); --via: var(--via-to);
+  --gold-orange: var(--via); --orange-red: color-mix(in oklab, var(--mode), var(--bieg));
+  transition: --mode .8s ease, --via .8s ease;
   --ink: #f4f3f0; --line: rgb(255 255 255 / .3);
   margin-top: 0;
   background-color: var(--blue);
@@ -389,7 +390,7 @@ a, button, label { touch-action: manipulation; }
 
 #work #mulembe { --c: var(--mulembe); --in: var(--blue-violet); --out: var(--violet-gold); --accent: #ffb36b; }
 #work #forty-nine { --c: var(--forty-nine); --in: var(--violet-gold); --out: var(--gold-orange); --accent: #ffe9b8; --muted: #f0e6d3; }
-#work #dozelight { --c: var(--dozelight); --in: var(--gold-orange); --out: var(--orange-red); --accent: #ffc08c; }
+#work #dozelight { --c: var(--mode); --bar: var(--mode-to); --in: var(--gold-orange); --out: var(--orange-red); --accent: var(--mode-accent); --accent-ink: #1c140c; --muted: rgb(255 255 255 / .8); }
 #work #bieg { --c: var(--bieg); --in: var(--orange-red); --out: var(--red-bronze); --accent: #ffb3b8; }
 #work #master-asia { --c: var(--master-asia); --in: var(--red-bronze); --out: var(--master-asia); --accent: #ecd092; }
 
@@ -482,42 +483,21 @@ a, button, label { touch-action: manipulation; }
 
 .video-controls button:hover { color: var(--accent); }
 
-
 /* ---------- Dozelight demo ---------- */
 
-.demo {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
-  --way: clamp(13rem, 26vw, 24rem);
-  --c: var(--mode-to); --accent: var(--mode-accent); --accent-ink: #1c140c;
-  --ink: #fff; --muted: rgb(255 255 255 / .78); --line: rgb(255 255 255 / .34);
-  --mode: var(--mode-to); --via: var(--via-to);
-  padding: var(--way) var(--m) clamp(3rem, 6vw, 6rem);
-  background-color: var(--mode);
-  /* from the last project's bronze into the mode's light, which deepens a little towards the end */
-  background-image: linear-gradient(in oklab,
-    var(--master-asia), color-mix(in oklab, var(--master-asia) 70%, var(--via)) calc(var(--way) * .2), var(--via) calc(var(--way) * .45), color-mix(in oklab, var(--via) 30%, var(--mode)) calc(var(--way) * .75), var(--mode) var(--way),
-    color-mix(in oklab, var(--mode) 84%, #000));
-  color: var(--ink);
-}
+/* Under Dozelight's description: each mode changes the section's own light */
+.demo { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.demo h4 { margin: 0; font-size: 1em; font-weight: 500; letter-spacing: 0; }
 
-.demo, .films { transition: --mode .8s ease, --via .8s ease; }
-
-/* The mode's light fades into the page above Video production */
+/* The last project's bronze eases out into the page above Video production */
 .films {
-  --fade: clamp(13rem, 26vw, 24rem);
-  --mode: var(--mode-to); --from: color-mix(in oklab, var(--mode) 84%, #000);
+  --way: clamp(16rem, 34vw, 30rem);
   margin-top: 0;
-  padding-top: calc(var(--fade) + clamp(1rem, 3vw, 3rem));
-  background: linear-gradient(in oklab, var(--from), color-mix(in oklab, var(--from) 91%, var(--bg)) 20%, color-mix(in oklab, var(--from) 66%, var(--bg)) 40%, color-mix(in oklab, var(--from) 34%, var(--bg)) 60%, color-mix(in oklab, var(--from) 9%, var(--bg)) 80%, var(--bg)) 0 0 / 100% var(--fade) no-repeat;
+  padding-top: var(--way);
+  background: linear-gradient(in oklab, var(--master-asia), var(--out-1) 24%, var(--out-2) 48%, var(--out-3) 70%, var(--bg) 90%) 0 0 / 100% var(--way) no-repeat;
 }
 
-.demo-controls { grid-column: 1 / 6; align-self: center; }
-
-.demo-controls h2 { font-size: var(--step-lead); font-weight: 500; }
-
-.temps { margin: 1.75rem 0 0; padding: 0; border: 0; }
+.temps { margin: 1rem 0 0; padding: 0; border: 0; }
 
 .temps label { display: block; cursor: pointer; }
 
@@ -526,9 +506,9 @@ a, button, label { touch-action: manipulation; }
 
 .temps span {
   display: inline-block;
-  font-size: var(--step-head);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--muted);
   transition: color .25s, transform .3s var(--ease);
 }
@@ -544,7 +524,8 @@ a, button, label { touch-action: manipulation; }
   align-items: center;
   gap: .875rem;
   min-height: 2.75rem;
-  margin-top: 2rem;
+  margin-top: 1rem;
+
   cursor: pointer;
   font-weight: 500;
 }
@@ -563,80 +544,10 @@ a, button, label { touch-action: manipulation; }
 
 .whole-page input:checked + span::before { background: var(--accent); }
 
-.demo-stage {
-  position: relative;
-  grid-column: 7 / 13;
-  height: 80svh;
-  min-height: 35rem;
-  container-type: inline-size;
-}
-
-/* The mock Mac is sized in em, so one font size scales all of it: 14px on a laptop-sized stage,
-   growing with the stage on bigger monitors, capped by the screen height so the article still fits */
-.mac {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / .32);
-  display: flex;
-  flex-direction: column;
-  width: 40em;
-  background: #e9e9ec;
-  color: #1d1d1f;
-  font-size: max(.875rem, min(2.07cqw, 1.55svh));
-  line-height: 1.5;
-  letter-spacing: 0;
-}
-
-.mac-menubar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 2.154em;
-  padding: 0 .923em;
-  background: #f4f4f6;
-  font-size: .929em;
-  font-weight: 500;
-}
-
-.mac-status { display: flex; align-items: center; gap: .769em; }
-.mac-sun { width: 1.231em; height: 1.231em; fill: currentColor; }
-.mac-kelvin::after { content: var(--kelvin); }
-
-.mac-window { flex: 1; margin: 1.714em 1.714em 0; overflow: hidden; background: #fff; border-radius: .714em .714em 0 0; }
-
-.mac-titlebar { display: flex; gap: .571em; padding: .857em 1em; }
-.mac-titlebar i { width: .857em; height: .857em; border-radius: 50%; background: #d4d4d8; }
-
-.mac-doc { padding: 1.143em 2.857em 3.429em; }
-.mac-doc p { margin: 0 0 1em; font-size: 1em; }
-.mac-doc .mac-meta { color: #6e6e73; font-size: .929em; }
-.mac-doc .mac-title { font-size: 2em; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
-
-.mac-sunset {
-  position: relative;
-  height: 10.714em;
-  margin: .429em 0 1.143em;
-  overflow: hidden;
-  border-radius: .571em;
-  background: #7cb4e6;
-}
-
-.mac-sunset::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 40%; background: #3d4a2d; }
-.mac-sunset span { position: absolute; left: 50%; bottom: 30%; width: 4.571em; height: 4.571em; margin-left: -2.286em; border-radius: 50%; background: #ffe7a3; }
-
-.mac::after,
 .page-tint {
   pointer-events: none;
   background: var(--tint);
   mix-blend-mode: multiply;
-  transition: background-color .6s ease;
-}
-
-.mac::after { content: ""; position: absolute; inset: 0; }
-
-.page-tint {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -845,19 +756,10 @@ a, button, label { touch-action: manipulation; }
   .project:nth-of-type(even) .project-text { position: static; grid-row: 2; grid-column: 1 / -1; padding: 1.75rem 0 0; }
   .project-video { aspect-ratio: 9 / 16; width: min(100%, 27.5rem); }
 
-  .demo-controls, .demo-stage { grid-column: 1 / -1; }
   .temps { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
   .temps span { font-size: 1.375rem; }
   .temps input:checked + span::after { display: none; }
   .temps input:checked + span { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
-  .demo-stage { height: 70svh; min-height: 30rem; margin-top: 2rem; }
-  .mac { left: 0; width: auto; }
-  .mac { font-size: .875rem; }
-  .mac-window { margin: .75rem .75rem 0; }
-  .mac-doc { padding: .5rem 1.25rem 2rem; }
-  .mac-doc .mac-title { font-size: 1.375rem; }
-  .mac-sunset { height: 6.875rem; }
-
   .letter-head, .letter-body, .contact h2, .contact-body { grid-column: 1 / -1; }
   .letter-head { gap: 1.5rem; padding-bottom: 2.5rem; }
   .letter-body { padding-top: 0; }
@@ -893,7 +795,7 @@ a, button, label { touch-action: manipulation; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .demo, .films, .shot-icon, .mac::after, .page-tint { transition: none; }
+  #work, .shot-icon, .page-tint { transition: none; }
   .viewer[open] { animation: none; }
   .js [data-rise] { opacity: 1; transform: none; transition: none; }
   .js .site-bar, .site-bar-menu summary svg { transition: none; }

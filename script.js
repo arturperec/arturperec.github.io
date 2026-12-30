@@ -40,14 +40,14 @@ const watchProject = new IntersectionObserver(entries => entries.forEach(entry =
 document.querySelectorAll('.project, #about').forEach(part => watchProject.observe(part))
 
 // Over a coloured section the bar takes the colour of the part right under it, and gives it back to the page after it
-const toned = document.querySelectorAll('#work .work-title, #work .project, .demo, .letter-head, .letter-body')
+const toned = document.querySelectorAll('#work .work-title, #work .project, .letter-head, .letter-body')
 const under = new Set()
 function drawTone() {
   const part = [...under].pop()
   siteBar.classList.toggle('is-toned', Boolean(part))
   if (part) {
     const style = getComputedStyle(part)
-    siteBar.style.setProperty('--tone', style.getPropertyValue('--c'))
+    siteBar.style.setProperty('--tone', style.getPropertyValue('--bar') || style.getPropertyValue('--c')) // --bar: where a changing colour is heading
     siteBar.style.setProperty('--tone-accent', style.getPropertyValue('--accent'))
   }
   drawTheme()
@@ -56,7 +56,7 @@ const watchTone = new IntersectionObserver(entries => {
   entries.forEach(entry => under[entry.isIntersecting ? 'add' : 'delete'](entry.target))
   drawTone()
 }, { rootMargin: '-8% 0px -91% 0px' })
-document.querySelector('.temps').addEventListener('change', drawTone) // the demo's section changes colour with its mode
+document.querySelector('.temps').addEventListener('change', drawTone) // Dozelight's section changes colour with the mode
 toned.forEach(part => watchTone.observe(part))
 
 // The phone menu closes once a project is picked, or with Escape

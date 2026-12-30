@@ -32,7 +32,7 @@
   <link rel="preload" as="image" href="assets/img/showreel-vertical-720.webp?v=3" media="(max-width: 899px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on each deploy, so no browser pairs a new page with an old cached stylesheet or script -->
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="stylesheet" href="style.css?v=29">
   <!-- Who this is and what he made, for search engines and AI assistants: the person, his work and the two films -->
   <script type="application/ld+json">
   {
@@ -335,6 +335,22 @@
           <p data-rise>A tiny menu bar app that takes the screen warmer than Night Shift allows, down to candlelight and pure red. It follows your bedtime, or dusk and dawn, so the evening warms up on its own. On Mac and Windows, in English and Polish.</p>
           <p class="facts" data-rise>macOS and Windows app and its website · 14 days free, then $9.99 once</p>
           <a class="visit" href="https://dozelight.github.io" data-rise>Visit dozelight.github.io</a>
+          <div class="demo" id="try">
+            <h4 id="demo-title" data-rise>Try Dozelight on this&nbsp;page</h4>
+            <fieldset class="temps" data-rise>
+              <legend class="sr-only">Screen colour</legend>
+              <label><input type="radio" name="temp" value="6500"><span>Daylight</span></label>
+              <label><input type="radio" name="temp" value="2700"><span>Night Shift</span></label>
+              <label><input type="radio" name="temp" value="2000" checked><span>Candlelight</span></label>
+              <label><input type="radio" name="temp" value="1600"><span>Firelight</span></label>
+              <label><input type="radio" name="temp" value="1200"><span>Ember</span></label>
+              <label><input type="radio" name="temp" value="red"><span>Red only</span></label>
+            </fieldset>
+            <label class="whole-page" data-rise>
+              <input type="checkbox" id="warm-page">
+              <span>Warm the whole page too</span>
+            </label>
+          </div>
         </div>
       </article>
 
@@ -367,49 +383,6 @@
           <a class="visit" href="https://arturperec.github.io/master-asia/?lang=en" data-rise>View the concept at arturperec.github.io/master-asia</a>
         </div>
       </article>
-    </section>
-
-    <section class="demo" id="try" aria-labelledby="demo-title">
-      <div class="demo-controls">
-        <h2 id="demo-title" data-rise>Try Dozelight on this&nbsp;page</h2>
-        <fieldset class="temps" data-rise>
-          <legend class="sr-only">Screen colour</legend>
-          <label><input type="radio" name="temp" value="6500" checked><span>Daylight</span></label>
-          <label><input type="radio" name="temp" value="2700"><span>Night Shift</span></label>
-          <label><input type="radio" name="temp" value="2000"><span>Candlelight</span></label>
-          <label><input type="radio" name="temp" value="1600"><span>Firelight</span></label>
-          <label><input type="radio" name="temp" value="1200"><span>Ember</span></label>
-          <label><input type="radio" name="temp" value="red"><span>Red only</span></label>
-        </fieldset>
-        <label class="whole-page" data-rise>
-          <input type="checkbox" id="warm-page">
-          <span>Warm the whole page, not just the screen</span>
-        </label>
-      </div>
-
-      <div class="demo-stage" data-rise>
-        <div class="mac" data-ui>
-          <div class="mac-menubar">
-            <span class="mac-app">Evening notes</span>
-            <span class="mac-status">
-              <svg class="mac-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a6 6 0 0 0-6 6h12a6 6 0 0 0-6-6Zm-9 7.5h18v1.5H3zM11.25 3h1.5v3.5h-1.5zM4.4 6.5l1.06-1.06 2.47 2.47-1.06 1.06zm11.13 1.41 2.47-2.47 1.06 1.06-2.47 2.47z"/></svg>
-              <span class="mac-kelvin"></span>
-              <span>Sat 22:41</span>
-            </span>
-          </div>
-          <div class="mac-window">
-            <div class="mac-titlebar"><i></i><i></i><i></i></div>
-            <div class="mac-doc">
-              <p class="mac-meta">Tonight · 6 min read</p>
-              <p class="mac-title">A slower end to the day</p>
-              <p>There is a moment after sunset when the light outside turns amber and everything seems to slow down. Screens, though, keep glowing with the same bright daylight white long after the sun has gone.</p>
-              <div class="mac-sunset"><span></span></div>
-              <p>Warmer light in the evening is easier on tired eyes. Late at night, a screen that glows soft red lets you finish a chapter or answer one last message without the harsh brightness of midday.</p>
-              <p>Tomorrow’s plan: a short walk before dinner, the second half of the novel, and lights out by eleven.</p>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="work films" id="video" aria-labelledby="film-title">
@@ -501,6 +474,6 @@
   </footer>
 
 
-  <script src="script.js?v=28" defer></script>
+  <script src="script.js?v=29" defer></script>
 </body>
 </html>
