@@ -21,18 +21,18 @@
   <link rel="alternate" hreflang="en" href="https://arturperec.github.io/">
   <link rel="alternate" hreflang="pl" href="https://arturperec.github.io/pl/">
   <link rel="alternate" hreflang="x-default" href="https://arturperec.github.io/">
-  <meta name="theme-color" content="#f7f9fa">
+  <meta name="theme-color" content="#0a191a">
   <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <!-- The script flag, and the theme the visitor picked last time, set before the first paint -->
   <script>document.documentElement.classList.add('js'); try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
   <!-- The film's poster is the largest thing on the first screen, so it starts loading with the stylesheet -->
-  <link rel="preload" as="image" href="assets/img/showreel-1600.webp?v=2" media="(min-width: 900px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/showreel-vertical-720.webp?v=2" media="(max-width: 899px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/showreel-1600.webp?v=3" media="(min-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/showreel-vertical-720.webp?v=3" media="(max-width: 899px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on each deploy, so no browser pairs a new page with an old cached stylesheet or script -->
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
   <!-- Who this is and what he made, for search engines and AI assistants: the person, his work and the two films -->
   <script type="application/ld+json">
   {
@@ -183,9 +183,9 @@
         "description": "A 30-second showreel: an overview of five projects, then a closer look at each one, scrolled on a computer and a phone: the Master Asia redesign concept and the websites of Bieg Niepodległości RUNPOLAND, 49 - Focus Booster, Mulembe and Dozelight.",
         "inLanguage": "en",
         "thumbnailUrl": [
-          "https://arturperec.github.io/assets/img/showreel-1600.webp?v=2"
+          "https://arturperec.github.io/assets/img/showreel-1600.webp?v=3"
         ],
-        "contentUrl": "https://arturperec.github.io/assets/showreel.mp4?v=2",
+        "contentUrl": "https://arturperec.github.io/assets/showreel.mp4?v=3",
         "uploadDate": "2026-12-30",
         "duration": "PT30S",
         "author": {
@@ -260,9 +260,9 @@
     </nav>
     <figure class="hero-film">
       <!-- The showreel, without sound. Phones get the vertical cut; the script keeps the poster in step, starts it once the page has loaded and plays it only while it is on screen -->
-      <video data-poster="assets/img/showreel-1600.webp?v=2" data-poster-phone="assets/img/showreel-vertical-720.webp?v=2" width="1920" height="1080" muted loop playsinline preload="none" controls aria-label="A 30-second showreel of my websites: Master Asia, Bieg Niepodległości RUNPOLAND, 49 - Focus Booster, Mulembe and Dozelight, first all together, then each up close on a computer and a phone">
-        <source src="assets/showreel-vertical.mp4?v=2" type="video/mp4" media="(max-width: 899px)">
-        <source src="assets/showreel.mp4?v=2" type="video/mp4">
+      <video data-poster="assets/img/showreel-1600.webp?v=3" data-poster-phone="assets/img/showreel-vertical-720.webp?v=3" width="1920" height="1080" muted loop playsinline preload="none" controls aria-label="A 30-second showreel of my websites: Master Asia, Bieg Niepodległości RUNPOLAND, 49 - Focus Booster, Mulembe and Dozelight, first all together, then each up close on a computer and a phone">
+        <source src="assets/showreel-vertical.mp4?v=3" type="video/mp4" media="(max-width: 899px)">
+        <source src="assets/showreel.mp4?v=3" type="video/mp4">
       </video>
       <div class="video-controls" hidden>
         <button class="hero-toggle" type="button" aria-pressed="false">Pause</button>
@@ -496,6 +496,6 @@
   </footer>
 
 
-  <script src="script.js?v=22" defer></script>
+  <script src="script.js?v=23" defer></script>
 </body>
 </html>

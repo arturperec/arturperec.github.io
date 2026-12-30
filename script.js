@@ -30,6 +30,7 @@ new IntersectionObserver(() => {
   const past = hero.getBoundingClientRect().bottom <= siteBar.offsetHeight
   siteBar.classList.toggle('is-shown', past)
   if (!past) siteMenu.open = false
+  drawTheme()
 }, { rootMargin: `-${siteBar.offsetHeight}px 0px 0px 0px`, threshold: [0, .05, .1] }).observe(hero)
 
 const watchProject = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -105,7 +106,15 @@ function player(video, toggle, sound, { startAfterLoad = false } = {}) {
 }
 
 // Hero: the showreel, without sound, starts by itself once the page has loaded. Its poster is its first frame.
-player(document.querySelector('.hero-film video'), document.querySelector('.hero-toggle'), null, { startAfterLoad: true })
+const showreel = document.querySelector('.hero-film video')
+player(showreel, document.querySelector('.hero-toggle'), null, { startAfterLoad: true })
+
+// The hero's background follows the film: 0 is the overview, 1 to 5 the projects. The camera leaves the overview
+// at 1.9 s and moves on every 5.29 s (OPEN and MOVE + STOP in the showreel's source)
+showreel.addEventListener('timeupdate', () => {
+  const place = Math.floor((showreel.currentTime - 1.9) / 5.29) + 1
+  hero.dataset.film = place > 0 && place < 6 ? place : 0
+})
 
 // Work and Video production: the 49 trailer and the film, each with its own buttons
 document.querySelectorAll('.project-video').forEach(media =>
@@ -220,7 +229,9 @@ const themeColor = document.querySelector('meta[name="theme-color"]')
 function drawTheme() {
   const dark = root.dataset.theme === 'dark'
   themeButtons.forEach(button => button.setAttribute('aria-pressed', String(dark)))
-  themeColor.content = dark ? '#0e1518' : '#f7f9fa' // the browser's own bars follow the page
+  // the browser's own bars follow what is at the top: the dark hero, then the page
+  const inHero = !siteBar.classList.contains('is-shown')
+  themeColor.content = inHero ? '#0a191a' : dark ? '#0e1518' : '#f7f9fa'
 }
 
 themeButtons.forEach(button => {
