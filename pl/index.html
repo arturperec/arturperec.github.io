@@ -28,8 +28,8 @@
   <!-- The script flag, and the theme the visitor picked last time, set before the first paint -->
   <script>document.documentElement.classList.add('js'); try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {}</script>
   <!-- The film's poster is the largest thing on the first screen, so it starts loading with the stylesheet -->
-  <link rel="preload" as="image" href="../assets/img/showreel-pl-1600.webp" media="(min-width: 900px)" fetchpriority="high">
-  <link rel="preload" as="image" href="../assets/img/showreel-pl-vertical-720.webp" media="(max-width: 899px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/img/showreel-pl-1600.webp?v=2" media="(min-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/img/showreel-pl-vertical-720.webp?v=2" media="(max-width: 899px)" fetchpriority="high">
   <link rel="preload" href="../assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on each deploy, so no browser pairs a new page with an old cached stylesheet or script -->
   <link rel="stylesheet" href="../style.css?v=22">
@@ -180,13 +180,13 @@
         "@type": "VideoObject",
         "@id": "https://arturperec.github.io/pl/#hero-film",
         "name": "Wybrane strony, 2026",
-        "description": "30-sekundowy przegląd: koncepcja redesignu Master Asia oraz strony Biegu Niepodległości RUNPOLAND, 49 - Focus Booster, Mulembe i Dozelight, każda przewijana na komputerze i na telefonie.",
+        "description": "30-sekundowy przegląd pięciu projektów: najpierw wszystkie razem, potem każdy z bliska, przewijany na komputerze i na telefonie: koncepcja redesignu Master Asia oraz strony Biegu Niepodległości RUNPOLAND, 49 - Focus Booster, Mulembe i Dozelight.",
         "inLanguage": "pl",
         "thumbnailUrl": [
-          "https://arturperec.github.io/assets/img/showreel-pl-1600.webp"
+          "https://arturperec.github.io/assets/img/showreel-pl-1600.webp?v=2"
         ],
-        "contentUrl": "https://arturperec.github.io/assets/showreel-pl.mp4",
-        "uploadDate": "2026-12-29",
+        "contentUrl": "https://arturperec.github.io/assets/showreel-pl.mp4?v=2",
+        "uploadDate": "2026-12-30",
         "duration": "PT30S",
         "author": {
           "@id": "https://arturperec.github.io/#person"
@@ -260,9 +260,9 @@
     </nav>
     <figure class="hero-film">
       <!-- The showreel, without sound. Phones get the vertical cut; the script keeps the poster in step, starts it once the page has loaded and plays it only while it is on screen -->
-      <video data-poster="../assets/img/showreel-pl-1600.webp" data-poster-phone="../assets/img/showreel-pl-vertical-720.webp" width="1920" height="1080" muted loop playsinline preload="none" controls aria-label="30-sekundowy przegląd moich stron: Master Asia, Bieg Niepodległości RUNPOLAND, 49 - Focus Booster, Mulembe i Dozelight, każda na komputerze i na telefonie">
-        <source src="../assets/showreel-pl-vertical.mp4" type="video/mp4" media="(max-width: 899px)">
-        <source src="../assets/showreel-pl.mp4" type="video/mp4">
+      <video data-poster="../assets/img/showreel-pl-1600.webp?v=2" data-poster-phone="../assets/img/showreel-pl-vertical-720.webp?v=2" width="1920" height="1080" muted loop playsinline preload="none" controls aria-label="30-sekundowy przegląd moich stron: Master Asia, Bieg Niepodległości RUNPOLAND, 49 - Focus Booster, Mulembe i Dozelight, najpierw wszystkie razem, potem każda z bliska na komputerze i na telefonie">
+        <source src="../assets/showreel-pl-vertical.mp4?v=2" type="video/mp4" media="(max-width: 899px)">
+        <source src="../assets/showreel-pl.mp4?v=2" type="video/mp4">
       </video>
       <div class="video-controls" hidden>
         <button class="hero-toggle" type="button" aria-pressed="false">Pauza</button>
