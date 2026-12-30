@@ -70,7 +70,7 @@ siteMenu.addEventListener('keydown', event => {
 // A click on a project's picture opens it as large as the screen allows; a click, the cross or Escape closes it
 const viewer = document.createElement('dialog')
 viewer.className = 'viewer'
-viewer.innerHTML = `<img alt=""><button class="viewer-close" type="button" aria-label="${say.close}" title="${say.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10m0-10L3 13"/></svg></button>`
+viewer.innerHTML = `<span class="viewer-picture"><img alt=""></span><button class="viewer-close" type="button" aria-label="${say.close}" title="${say.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10m0-10L3 13"/></svg></button>`
 viewer.addEventListener('click', () => viewer.close())
 document.body.append(viewer)
 
@@ -80,8 +80,13 @@ document.querySelectorAll('.shots img').forEach(img => {
   shot.className = 'shot'
   shot.title = say.enlarge
   shot.setAttribute('aria-label', `${say.enlarge}: ${img.alt}`)
+  const picture = document.createElement('span')
+  picture.className = 'shot-picture'
+  const live = 'live' in img.dataset // tinted by the mode picked in Dozelight's demo, here and in the viewer
+  picture.classList.toggle('is-live', live)
   img.replaceWith(shot)
-  shot.append(img)
+  picture.append(img)
+  shot.append(picture)
   shot.insertAdjacentHTML('beforeend', '<span class="shot-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2H14v4.5M14 2 9 7M6.5 14H2V9.5M2 14l5-5"/></svg></span>')
   shot.addEventListener('click', () => {
     const large = viewer.querySelector('img')
@@ -92,6 +97,7 @@ document.querySelectorAll('.shots img').forEach(img => {
     viewer.setAttribute('aria-label', img.alt)
     viewer.style.setProperty('--ratio', img.getAttribute('width') / img.getAttribute('height'))
     viewer.style.setProperty('--c', getComputedStyle(shot).getPropertyValue('--c'))
+    viewer.querySelector('.viewer-picture').classList.toggle('is-live', live)
     viewer.showModal()
     viewer.scrollTo(0, 0)
   })

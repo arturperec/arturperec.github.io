@@ -32,7 +32,7 @@
   <link rel="preload" as="image" href="assets/img/showreel-vertical-720.webp?v=3" media="(max-width: 899px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bump ?v= on each deploy, so no browser pairs a new page with an old cached stylesheet or script -->
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
   <!-- Who this is and what he made, for search engines and AI assistants: the person, his work and the two films -->
   <script type="application/ld+json">
   {
@@ -301,13 +301,15 @@
 
       <article class="project" id="forty-nine">
         <div class="project-media project-video" style="--field: #c8a062" data-rise>
-          <video data-poster="assets/img/49-promo-1280.webp" data-poster-phone="assets/img/49-promo-mobile-720.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="The 49 launch video: find 1 to 49, points and combos, races against friends, the Daily Challenge and special days">
-            <source src="assets/49-promo-mobile.mp4?v=2" type="video/mp4" media="(max-width: 899px)">
-            <source src="assets/49-promo.mp4?v=2" type="video/mp4">
-          </video>
-          <div class="video-controls">
-            <button class="video-sound" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5.5h2.8L8 2v12l-4.2-3.5H1z"/><path class="icon-waves" d="M10.4 5.2a4 4 0 0 1 0 5.6M12.4 3.2a6.8 6.8 0 0 1 0 9.6"/><path class="icon-muted" d="m10.6 6 4 4m0-4-4 4"/></svg></button>
-            <button class="video-toggle" type="button" aria-label="Pause" title="Pause"><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4L14 8z"/></svg></button>
+          <div class="tilt">
+            <video data-poster="assets/img/49-promo-1280.webp" data-poster-phone="assets/img/49-promo-mobile-720.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="The 49 launch video: find 1 to 49, points and combos, races against friends, the Daily Challenge and special days">
+              <source src="assets/49-promo-mobile.mp4?v=2" type="video/mp4" media="(max-width: 899px)">
+              <source src="assets/49-promo.mp4?v=2" type="video/mp4">
+            </video>
+            <div class="video-controls">
+              <button class="video-sound" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5.5h2.8L8 2v12l-4.2-3.5H1z"/><path class="icon-waves" d="M10.4 5.2a4 4 0 0 1 0 5.6M12.4 3.2a6.8 6.8 0 0 1 0 9.6"/><path class="icon-muted" d="m10.6 6 4 4m0-4-4 4"/></svg></button>
+              <button class="video-toggle" type="button" aria-label="Pause" title="Pause"><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4L14 8z"/></svg></button>
+            </div>
           </div>
         </div>
         <div class="project-text">
@@ -327,7 +329,7 @@
         <div class="project-media" style="--field: #1b1210" data-rise>
           <div class="shots shots-stack">
             <img src="assets/img/dozelight-darkroom-1200.webp" srcset="assets/img/dozelight-darkroom-480.webp 480w, assets/img/dozelight-darkroom-640.webp 640w, assets/img/dozelight-darkroom-800.webp 800w, assets/img/dozelight-darkroom-1200.webp 1200w, assets/img/dozelight-darkroom-1600.webp 1600w" sizes="(max-width: 899px) 94vw, 56vw" alt="Darkroom: the page turns black with red text, with Dozelight’s filters menu open" width="1600" height="900" loading="lazy">
-            <img src="assets/img/dozelight-schedule-1200.webp" srcset="assets/img/dozelight-schedule-480.webp 480w, assets/img/dozelight-schedule-640.webp 640w, assets/img/dozelight-schedule-800.webp 800w, assets/img/dozelight-schedule-1200.webp 1200w, assets/img/dozelight-schedule-1600.webp 1600w" sizes="(max-width: 899px) 94vw, 56vw" alt="Dozelight’s sleep schedule: bedtime 11 PM, wake up 7 AM, with Auto on" width="1600" height="900" loading="lazy">
+            <img src="assets/img/dozelight-evening-1200.webp" srcset="assets/img/dozelight-evening-480.webp 480w, assets/img/dozelight-evening-640.webp 640w, assets/img/dozelight-evening-800.webp 800w, assets/img/dozelight-evening-1200.webp 1200w, assets/img/dozelight-evening-1600.webp 1600w" sizes="(max-width: 899px) 94vw, 56vw" alt="An evening article on a Windows screen, in the light of the mode picked beside it, with Dozelight’s sleep schedule open: bedtime 11 PM, wake up 7 AM" data-live width="1600" height="900" loading="lazy">
           </div>
         </div>
         <div class="project-text">
@@ -389,14 +391,16 @@
       <h2 class="work-title" id="film-title" data-rise>Video production</h2>
       <article class="project" id="film">
         <div class="project-media project-video" style="--field: #000" data-rise>
-          <!-- With sound: turning it on starts the film from the top -->
-          <video data-poster="assets/img/film-1600.webp" data-poster-phone="assets/img/film-vertical-720.webp" data-restart width="1920" height="1080" muted loop playsinline preload="none" aria-label="A 35-second film: I asked AI what my job is. The answer, then Mulembe, 49, Dozelight, Bieg Niepodległości and the other projects in quick cuts">
-            <source src="assets/film-vertical.mp4" type="video/mp4" media="(max-width: 899px)">
-            <source src="assets/film.mp4" type="video/mp4">
-          </video>
-          <div class="video-controls">
-            <button class="video-sound" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5.5h2.8L8 2v12l-4.2-3.5H1z"/><path class="icon-waves" d="M10.4 5.2a4 4 0 0 1 0 5.6M12.4 3.2a6.8 6.8 0 0 1 0 9.6"/><path class="icon-muted" d="m10.6 6 4 4m0-4-4 4"/></svg></button>
-            <button class="video-toggle" type="button" aria-label="Pause" title="Pause"><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4L14 8z"/></svg></button>
+          <div class="tilt">
+            <!-- With sound: turning it on starts the film from the top -->
+            <video data-poster="assets/img/film-1600.webp" data-poster-phone="assets/img/film-vertical-720.webp" data-restart width="1920" height="1080" muted loop playsinline preload="none" aria-label="A 35-second film: I asked AI what my job is. The answer, then Mulembe, 49, Dozelight, Bieg Niepodległości and the other projects in quick cuts">
+              <source src="assets/film-vertical.mp4" type="video/mp4" media="(max-width: 899px)">
+              <source src="assets/film.mp4" type="video/mp4">
+            </video>
+            <div class="video-controls">
+              <button class="video-sound" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5.5h2.8L8 2v12l-4.2-3.5H1z"/><path class="icon-waves" d="M10.4 5.2a4 4 0 0 1 0 5.6M12.4 3.2a6.8 6.8 0 0 1 0 9.6"/><path class="icon-muted" d="m10.6 6 4 4m0-4-4 4"/></svg></button>
+              <button class="video-toggle" type="button" aria-label="Pause" title="Pause"><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4L14 8z"/></svg></button>
+            </div>
           </div>
         </div>
         <div class="project-text">
@@ -474,6 +478,6 @@
   </footer>
 
 
-  <script src="script.js?v=29" defer></script>
+  <script src="script.js?v=30" defer></script>
 </body>
 </html>
