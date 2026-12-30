@@ -144,6 +144,9 @@ a, button, label { touch-action: manipulation; }
 .site-bar.is-toned {
   --bg: var(--tone); --surface: var(--tone); --ink: #f4f3f0; --muted: rgb(255 255 255 / .76); --line: rgb(255 255 255 / .3);
   --accent: var(--tone-accent); --accent-ink: #1c140c; --accent-hover: #fff;
+  background: color-mix(in oklab, var(--tone) 74%, transparent); /* the blend shows through */
+  -webkit-backdrop-filter: blur(1.5rem);
+  backdrop-filter: blur(1.5rem);
   color: var(--ink);
 }
 .js:not(.is-ready) .site-bar { transition: none; } /* no slide during the first paint, e.g. a reload restoring the place */
@@ -313,7 +316,7 @@ a, button, label { touch-action: manipulation; }
 :root {
   --blue: #14375f;
   --mulembe: #38297a;
-  --forty-nine: #6e4c16;
+  --forty-nine: #855d0c;
   --dozelight: #87390f;
   --bieg: #7f152b;
   --master-asia: #574214;
@@ -351,17 +354,21 @@ a, button, label { touch-action: manipulation; }
   padding: clamp(5rem, 9vw, 8.5rem) var(--m);
   scroll-margin-top: calc(-1 * clamp(2.5rem, 5vw, 5rem));
   background-color: var(--c);
-  background-image: linear-gradient(in oklab, var(--in), var(--c) 30%, var(--c) 70%, var(--out));
+  /* the colour is always on its way: from half-way to the one above, to the project's own in the middle, to half-way to the
+     next. The steps follow an S-curve, so nowhere is there a visible line where the blending starts or stops */
+  background-image: linear-gradient(in oklab,
+    var(--in), color-mix(in oklab, var(--in) 63%, var(--c)) 12%, color-mix(in oklab, var(--in) 31%, var(--c)) 24%, color-mix(in oklab, var(--in) 9%, var(--c)) 36%, var(--c) 48%,
+    var(--c) 52%, color-mix(in oklab, var(--out) 9%, var(--c)) 64%, color-mix(in oklab, var(--out) 31%, var(--c)) 76%, color-mix(in oklab, var(--out) 63%, var(--c)) 88%, var(--out));
 }
 
 #work #mulembe { --c: var(--mulembe); --in: var(--blue-violet); --out: var(--violet-gold); --accent: #ffb36b; }
-#work #forty-nine { --c: var(--forty-nine); --in: var(--violet-gold); --out: var(--gold-orange); --accent: #f6d596; }
+#work #forty-nine { --c: var(--forty-nine); --in: var(--violet-gold); --out: var(--gold-orange); --accent: #ffe9b8; --muted: #f0e6d3; }
 #work #dozelight { --c: var(--dozelight); --in: var(--gold-orange); --out: var(--orange-red); --accent: #ffc08c; }
 #work #bieg { --c: var(--bieg); --in: var(--orange-red); --out: var(--red-bronze); --accent: #ffb3b8; }
 #work #master-asia { --c: var(--master-asia); --in: var(--red-bronze); --out: var(--master-asia); --accent: #ecd092; }
 
 /* The title's blue meets the first project's half-way mix; the last colour eases out into the page */
-#work .work-title { --c: var(--blue); --accent: #7fd3da; margin: 0 calc(-1 * var(--m)); padding: clamp(4rem, 8vw, 7rem) var(--m) clamp(2rem, 4vw, 4rem); background-image: linear-gradient(in oklab, var(--blue) 40%, var(--blue-violet)); }
+#work .work-title { --c: var(--blue); --accent: #7fd3da; margin: 0 calc(-1 * var(--m)); padding: clamp(4rem, 8vw, 7rem) var(--m) clamp(2rem, 4vw, 4rem); background-image: linear-gradient(in oklab, var(--blue) 10%, color-mix(in oklab, var(--blue) 91%, var(--blue-violet)) 32%, color-mix(in oklab, var(--blue) 69%, var(--blue-violet)) 55%, color-mix(in oklab, var(--blue) 37%, var(--blue-violet)) 78%, var(--blue-violet)); }
 #work::after {
   content: "";
   display: block;
